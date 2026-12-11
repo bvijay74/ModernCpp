@@ -13,6 +13,9 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{8B2E4D61-3F7A-4C19-A5D2-1E6B9C0F7A34}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Header Files\Lessons">
       <UniqueIdentifier>{3E8B6F21-9C4D-4A7E-8B15-6D2F0A9C7E43}</UniqueIdentifier>
     </Filter>
@@ -23,10 +26,10 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="TutorialConfig.h">
+    <ClInclude Include="CurrentLesson.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Lesson.h">
+    <ClInclude Include="Tutorial.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Tracked.h">
@@ -41,32 +44,26 @@
     <ClInclude Include="lessons\L03_Cpp11_StdMove.h">
       <Filter>Header Files\Lessons</Filter>
     </ClInclude>
-    <ClInclude Include="lessons\L04_Cpp11_PerfectForwarding.h">
+    <ClInclude Include="lessons\L04_Cpp11_NoexceptAndVector.h">
       <Filter>Header Files\Lessons</Filter>
     </ClInclude>
-    <ClInclude Include="lessons\L05_Cpp11_MoveAwareLibrary.h">
+    <ClInclude Include="lessons\L05_Cpp11_PerfectForwarding.h">
       <Filter>Header Files\Lessons</Filter>
     </ClInclude>
-    <ClInclude Include="lessons\L06_Cpp14_MoveImprovements.h">
+    <ClInclude Include="lessons\L06_Cpp14_InitCaptureExchange.h">
       <Filter>Header Files\Lessons</Filter>
     </ClInclude>
     <ClInclude Include="lessons\L07_Cpp17_GuaranteedElision.h">
       <Filter>Header Files\Lessons</Filter>
     </ClInclude>
-    <ClInclude Include="lessons\L08_Cpp20_MoveImprovements.h">
+    <ClInclude Include="lessons\L08_Cpp20_ConstrainedForwarding.h">
       <Filter>Header Files\Lessons</Filter>
     </ClInclude>
-    <ClInclude Include="lessons\L09_Cpp23_MoveImprovements.h">
+    <ClInclude Include="lessons\L09_Cpp23_MoveOnlyFunction.h">
       <Filter>Header Files\Lessons</Filter>
     </ClInclude>
-    <ClInclude Include="lessons\L10_Pitfalls.h">
+    <ClInclude Include="lessons\L10_Capstone.h">
       <Filter>Header Files\Lessons</Filter>
     </ClInclude>
-    <ClInclude Include="lessons\L11_Capstone.h">
-      <Filter>Header Files\Lessons</Filter>
-    </ClInclude>
-    <None Include="README.md" />
-    <None Include="CMakeLists.txt" />
-    <None Include="CMakePresets.json" />
   </ItemGroup>
 </Project>

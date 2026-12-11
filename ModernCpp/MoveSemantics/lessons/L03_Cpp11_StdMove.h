@@ -1,180 +1,129 @@
 // =============================================================================
-// L03 [C++11]  std::move: what it really does
+// LESSON 3 [C++11]  std::move and move-only types
 // =============================================================================
-// std::move doesn't move anything. It is a CAST to an rvalue reference:
-//     static_cast<typename std::remove_reference<T>::type&&>(t)
-// It says "I'm done with this object; you may steal from it". The actual
-// moving happens later, if a move constructor or move assignment is chosen.
+// std::move(x) MOVES NOTHING. It is a cast: "treat x as an rvalue". The move
+// happens only if the receiving side (a constructor or an assignment) has a
+// T&& overload. Afterwards x is "moved-from": valid, but with no useful value
+// until you assign a new one.
 //
-// Consequences:
-//   * std::move on a const object gives `const T&&`, which the move
-//     constructor (T&&) can't accept - so the COPY constructor runs, silently.
-//   * after a move, the object is in a "valid but unspecified" state: you may
-//     assign to it or destroy it, but don't rely on its value.
-//   * std::vector only moves its elements when it grows if the move
-//     constructor is noexcept; otherwise it copies, to keep its strong
-//     exception guarantee (std::move_if_noexcept).
+// When do you need it?
+//   * to pass or store a NAMED object you no longer need:  v.push_back(std::move(s));
+//   * to move out of a member or a reference parameter:    return std::move(member_);
+// When not?
+//   * return local;   - the compiler moves (or elides) a returned local
+//                       automatically. return std::move(local) can even
+//                       prevent copy elision.
+//
+// MOVE-ONLY types such as std::unique_ptr can't be copied at all, so a missing
+// std::move is a compile error instead of a silent copy.
+//
+// A const object can't be moved from: std::move(const T) gives const T&&, which
+// only matches the COPY constructor - a silent copy.
+//
+// YOUR TASKS
+//   3.1, 3.2  fix the compile errors (the lesson builds only after both)
+//   3.3, 3.4  complete the code
+//
+// Explanations and solutions: docs/Lesson03_StdMove.md
 // =============================================================================
 #pragma once
 
-#include "../Lesson.h"
-#include "../Tracked.h"
-
-#if TUTORIAL_INCLUDE(11)
-
 #include <memory>
-#include <string>
-#include <type_traits>
 #include <utility>
-#include <vector>
 
-namespace l03_cpp11_std_move {
+#include "../Tracked.h"
+#include "../Tutorial.h"
 
-const int STD = 11;
-using tut::Tracked;
+namespace l03 {
+
+inline int keep(std::unique_ptr<int> p) { return *p; }   // takes ownership
 
 // -----------------------------------------------------------------------------
-// 1. std::move is a cast: our own version
+// EXERCISE 3.1  [fix the compile error]
 // -----------------------------------------------------------------------------
-template <typename T>
-typename std::remove_reference<T>::type&& my_move(T&& t) noexcept
+// Hand the box over to keep(). A unique_ptr can't be copied.
+int exercise_3_1()
 {
-    return static_cast<typename std::remove_reference<T>::type&&>(t);
+    std::unique_ptr<int> box(new int(42));
+    int value = keep(box);
+    return value + (box ? 1000 : 0);   // box should be empty afterwards
 }
 
-static_assert(std::is_same<decltype(my_move(std::declval<std::string&>())), std::string&&>::value,
-              "my_move(lvalue) yields an rvalue reference");
-
 // -----------------------------------------------------------------------------
-// 2. Sink parameters: take by value, then move into place
+// EXERCISE 3.2  [fix the compile error]
 // -----------------------------------------------------------------------------
-// One constructor serves every caller well:
-//   lvalue argument           -> 1 copy (into the parameter) + 1 move (into the member)
-//   temporary argument        -> 0 copies, 1 move (the parameter is built in place)
-//   std::move(lvalue) argument -> 0 copies, 2 moves
-class Voice {
+// release() should hand the stored unique_ptr to the caller. A member isn't
+// moved automatically when returned (only locals are). Fix release().
+class Locker {
 public:
-    explicit Voice(Tracked sample) : sample_(std::move(sample)) {}
-    const Tracked& sample() const { return sample_; }
+    Locker() : item_(new int(7)) {}
+
+    std::unique_ptr<int> release() { return item_; }
+
+    bool empty() const { return !item_; }
 
 private:
-    Tracked sample_;
+    std::unique_ptr<int> item_;
 };
 
 // -----------------------------------------------------------------------------
-// 3. std::move on a const object copies
+// EXERCISE 3.3  [complete the code]
 // -----------------------------------------------------------------------------
-inline void consume(Tracked&& t) { Tracked taken(std::move(t)); }
+// Track takes its sample BY VALUE (a "sink" parameter) and stores it.
+// The parameter s is a named object - an lvalue - so sample_(s) copies.
+class Track {
+public:
+    explicit Track(tut::Tracked s) : sample_(s) {}   // TODO: move s into sample_
 
-// ERROR DEMO [L03-E1]  fails in: every standard
-// std::move(c) is `const Tracked&&`, which can't bind to `Tracked&&`.
-// (With a `Tracked` or `const Tracked&` parameter it compiles - and copies.)
-#if TUTORIAL_FORCE_ERRORS
-void error_demo_move_const()
-{
-    const Tracked c("const");
-    consume(std::move(c));
-}
-#endif
+    const tut::Tracked& sample() const { return sample_; }
 
-// -----------------------------------------------------------------------------
-// 4. noexcept and std::vector growth
-// -----------------------------------------------------------------------------
-// The same as Tracked, but its move constructor is NOT noexcept.
-struct MaybeThrowingMove {
-    Tracked t;
-    explicit MaybeThrowingMove(const char* name) : t(name) {}
-    MaybeThrowingMove(const MaybeThrowingMove&) = default;
-    MaybeThrowingMove(MaybeThrowingMove&& other) : t(std::move(other.t)) {}   // no noexcept
+private:
+    tut::Tracked sample_;
 };
 
-static_assert(std::is_nothrow_move_constructible<Tracked>::value, "Tracked moves can't throw");
-
-// ERROR DEMO [L03-E2]  fails in: every standard
-// MaybeThrowingMove's move constructor isn't noexcept, so the check fails -
-// and std::vector will copy instead of move when it reallocates.
-#if TUTORIAL_FORCE_ERRORS
-static_assert(std::is_nothrow_move_constructible<MaybeThrowingMove>::value,
-              "vector<MaybeThrowingMove> will copy when it grows");
-#endif
-
-template <typename T>
-std::string fill_vector(int count)
+// -----------------------------------------------------------------------------
+// EXERCISE 3.4  [complete the code]
+// -----------------------------------------------------------------------------
+// make_moved() should MOVE a into b, but the "move" is a silent copy.
+inline tut::Tracked make_moved()
 {
-    std::vector<T> v;   // no reserve(): let it reallocate a few times
-    Tracked::reset();
-    for (int i = 0; i < count; ++i)
-        v.emplace_back("x");
-    return Tracked::summary();
+    const tut::Tracked a("melody");   // TODO
+    tut::Tracked b = std::move(a);
+    return b;
 }
-
-// -----------------------------------------------------------------------------
-// 5. Returning a parameter: copy or move?
-// -----------------------------------------------------------------------------
-// A local variable or by-value parameter in a return statement is moved
-// automatically. An rvalue-REFERENCE parameter was not, until C++20.
-
-// ERROR DEMO [L03-E3]  fails in: C++11, C++14, C++17 (valid from C++20 - see L08)
-// p is a named rvalue reference (an lvalue), so before C++20 `return p;`
-// tries to COPY the move-only unique_ptr. C++20 moves it implicitly.
-// (Clang applies the C++20 rule in older modes too, so it accepts this.)
-#if TUTORIAL_FORCE_ERRORS
-std::unique_ptr<int> pass_through(std::unique_ptr<int>&& p) { return p; }
-#endif
-
-inline std::unique_ptr<int> pass_through_fixed(std::unique_ptr<int>&& p) { return std::move(p); }
 
 // -----------------------------------------------------------------------------
 // run()
 // -----------------------------------------------------------------------------
-inline void run()
+inline bool run(int lastLesson)
 {
-    tut::header(STD, "L03", "std::move");
+    tut::lesson_start(3, 11, "std::move and move-only types");
 
-    tut::section(STD, "1. std::move is only a cast");
-    Tracked a("a");
-    Tracked::reset();
-    my_move(a);                       // a cast on its own does nothing
-    tut::show(STD, "my_move(a); on its own", Tracked::summary());
-    tut::show(STD, "a.name() is unchanged", a.name());
-    Tracked b(my_move(a));            // the move CONSTRUCTOR does the work
-    tut::show(STD, "Tracked b(my_move(a))", Tracked::summary());
+    tut::exercise("3.1", "fix the compile error");
+    tut::fixed("keep() received the box: " + tut::str(exercise_3_1()) + " (and box is now empty)");
 
-    tut::section(STD, "2. sink parameter: take by value, then move");
-    Tracked piano("piano");
-    Tracked::reset();
-    Voice v1(piano);
-    tut::show(STD, "Voice(lvalue)", Tracked::summary());
-    Tracked::reset();
-    Voice v2(Tracked("organ"));
-    tut::show(STD, "Voice(temporary)", Tracked::summary());
-    Tracked::reset();
-    Voice v3(std::move(piano));
-    tut::show(STD, "Voice(std::move(lvalue))", Tracked::summary());
+    tut::exercise("3.2", "fix the compile error");
+    Locker locker;
+    std::unique_ptr<int> got = locker.release();
+    tut::fixed("release() handed over " + tut::str(*got) + "; the locker is " + (locker.empty() ? "empty" : "NOT empty"));
 
-    tut::section(STD, "3. the moved-from object");
-    tut::show(STD, "piano.name() after the move", piano.name());
-    piano = Tracked("new piano");   // assigning a new value is always fine
-    tut::show(STD, "after piano = Tracked(\"new piano\")", piano.name());
+    tut::exercise("3.3", "complete the code");
+    tut::Tracked::reset();
+    Track track{tut::Tracked("kick")};
+    bool ok = tut::check("copies while building a Track", tut::Tracked::copies(), 0);
+    ok = tut::check("track.sample().name()", track.sample().name(), "kick") && ok;
+    if (!ok)
+        tut::hint("sample_(std::move(s))");
 
-    tut::section(STD, "4. std::move on a const object copies");
-    const Tracked c("const sample");
-    Tracked::reset();
-    Tracked fromConst(std::move(c));
-    tut::show(STD, "Tracked t(std::move(const))", Tracked::summary());
+    tut::exercise("3.4", "complete the code");
+    tut::Tracked::reset();
+    tut::Tracked b = make_moved();
+    ok = tut::check("copies in make_moved()", tut::Tracked::copies(), 0);
+    ok = tut::check("b.name()", b.name(), "melody") && ok;
+    if (!ok)
+        tut::hint("std::move of a const object can only copy - a must not be const");
 
-    tut::section(STD, "5. noexcept decides: move or copy on vector growth");
-    tut::show(STD, "vector<Tracked>, 17 x emplace_back", fill_vector<Tracked>(17));
-    tut::show(STD, "vector<MaybeThrowingMove>, 17 x ...", fill_vector<MaybeThrowingMove>(17));
-    tut::note(STD, "the exact numbers depend on the library's growth factor");
-
-    tut::section(STD, "6. returning an rvalue-reference parameter");
-    std::unique_ptr<int> p(new int(42));
-    std::unique_ptr<int> q = pass_through_fixed(std::move(p));
-    tut::show(STD, "*pass_through_fixed(std::move(p))", *q);
-    tut::show(STD, "p is now empty", p == nullptr);
+    return tut::lesson_end(3, lastLesson);
 }
 
-} // namespace l03_cpp11_std_move
-
-#endif // TUTORIAL_INCLUDE(11)
+} // namespace l03

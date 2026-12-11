@@ -1,129 +1,146 @@
 // =============================================================================
-// MoveSemantics.cpp  --  rvalue references, move semantics and perfect
-//                        forwarding from C++11 to C++23
+// MoveSemantics.cpp  --  learn move semantics from C++11 to C++23 by fixing
+//                        and completing code
 // =============================================================================
-// Each lesson lives in lessons/Lxx_*.h and is a self-contained chapter: read
-// it top to bottom, then run it. The Tracked type (Tracked.h) counts every
-// copy and move, so the output shows what each line of code really did.
-//
-// Which lessons compile depends on the compiler's C++ standard setting.
-// Error demos: TUTORIAL_FORCE_ERRORS in TutorialConfig.h.
-//
-// Running:
-//   MoveSemantics.exe        run every compiled lesson
-//   MoveSemantics.exe 4      run only lesson L04
-//   MoveSemantics.exe 4 -t   ...and trace every copy/move as it happens
+// 1. Choose a lesson in CurrentLesson.h  (#define LESSON 1)
+// 2. Build. A lesson may start with compile errors on purpose: read them in
+//    the Error List, fix the code in lessons/Lxx_*.h, build again.
+// 3. Run. Exercises you still have to complete show up in red, solved ones in
+//    green. When everything is green the lesson is complete.
+// The concept and the solutions of each lesson: docs/LessonNN_*.md
 // =============================================================================
 
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
+#include "CurrentLesson.h"
+#include "Tutorial.h"
 
-#include "Lesson.h"
-#include "Tracked.h"
-#include "TutorialConfig.h"
+const int kLastLesson = 10;
 
+#if (LESSON == 0 || LESSON == 1) && TUTORIAL_COMPILER_STD >= 11
 #include "lessons/L01_Cpp11_RvalueReferences.h"
+#endif
+#if (LESSON == 0 || LESSON == 2) && TUTORIAL_COMPILER_STD >= 11
 #include "lessons/L02_Cpp11_MoveOperations.h"
+#endif
+#if (LESSON == 0 || LESSON == 3) && TUTORIAL_COMPILER_STD >= 11
 #include "lessons/L03_Cpp11_StdMove.h"
-#include "lessons/L04_Cpp11_PerfectForwarding.h"
-#include "lessons/L05_Cpp11_MoveAwareLibrary.h"
-#include "lessons/L06_Cpp14_MoveImprovements.h"
+#endif
+#if (LESSON == 0 || LESSON == 4) && TUTORIAL_COMPILER_STD >= 11
+#include "lessons/L04_Cpp11_NoexceptAndVector.h"
+#endif
+#if (LESSON == 0 || LESSON == 5) && TUTORIAL_COMPILER_STD >= 11
+#include "lessons/L05_Cpp11_PerfectForwarding.h"
+#endif
+#if (LESSON == 0 || LESSON == 6) && TUTORIAL_COMPILER_STD >= 14
+#include "lessons/L06_Cpp14_InitCaptureExchange.h"
+#endif
+#if (LESSON == 0 || LESSON == 7) && TUTORIAL_COMPILER_STD >= 17
 #include "lessons/L07_Cpp17_GuaranteedElision.h"
-#include "lessons/L08_Cpp20_MoveImprovements.h"
-#include "lessons/L09_Cpp23_MoveImprovements.h"
-#include "lessons/L10_Pitfalls.h"
-#include "lessons/L11_Capstone.h"
+#endif
+#if (LESSON == 0 || LESSON == 8) && TUTORIAL_COMPILER_STD >= 20
+#include "lessons/L08_Cpp20_ConstrainedForwarding.h"
+#endif
+#if (LESSON == 0 || LESSON == 9) && TUTORIAL_COMPILER_STD >= 23
+#include "lessons/L09_Cpp23_MoveOnlyFunction.h"
+#endif
+#if (LESSON == 0 || LESSON == 10) && TUTORIAL_COMPILER_STD >= 11
+#include "lessons/L10_Capstone.h"
+#endif
 
-namespace {
-
-int g_lessonsRun = 0;
-int g_lessonsSkipped = 0;
-
-// Runs lesson `number` unless the command line asked for a different one.
-void run_lesson(int number, int only, void (*lesson)())
+int main()
 {
-    if (only != 0 && only != number)
-        return;
-    lesson();
-    ++g_lessonsRun;
-}
+    tut::enable_colours();
+    std::cout << tut::BOLD << "Move semantics tutorial" << tut::RESET << "   (compiler: C++" << TUTORIAL_COMPILER_STD
+              << ", LESSON " << LESSON << " in CurrentLesson.h)\n";
 
-// A lesson the compiler's standard is too old for.
-void skipped(int number, int std_)
-{
-    ++g_lessonsSkipped;
+    int completed = 0;
+
+#if LESSON == 0 || LESSON == 1
+#if TUTORIAL_COMPILER_STD >= 11
+    completed += l01::run(kLastLesson) ? 1 : 0;
+#else
+    tut::unavailable(1, 11, "lvalues, rvalues and rvalue references", "set the compiler to C++11 or later");
+#endif
+#endif
+
+#if LESSON == 0 || LESSON == 2
+#if TUTORIAL_COMPILER_STD >= 11
+    completed += l02::run(kLastLesson) ? 1 : 0;
+#else
+    tut::unavailable(2, 11, "the move constructor and move assignment", "set the compiler to C++11 or later");
+#endif
+#endif
+
+#if LESSON == 0 || LESSON == 3
+#if TUTORIAL_COMPILER_STD >= 11
+    completed += l03::run(kLastLesson) ? 1 : 0;
+#else
+    tut::unavailable(3, 11, "std::move and move-only types", "set the compiler to C++11 or later");
+#endif
+#endif
+
+#if LESSON == 0 || LESSON == 4
+#if TUTORIAL_COMPILER_STD >= 11
+    completed += l04::run(kLastLesson) ? 1 : 0;
+#else
+    tut::unavailable(4, 11, "noexcept moves, std::vector growth and emplace_back", "set the compiler to C++11 or later");
+#endif
+#endif
+
+#if LESSON == 0 || LESSON == 5
+#if TUTORIAL_COMPILER_STD >= 11
+    completed += l05::run(kLastLesson) ? 1 : 0;
+#else
+    tut::unavailable(5, 11, "forwarding references and std::forward", "set the compiler to C++11 or later");
+#endif
+#endif
+
+#if LESSON == 0 || LESSON == 6
+#if TUTORIAL_COMPILER_STD >= 14
+    completed += l06::run(kLastLesson) ? 1 : 0;
+#else
+    tut::unavailable(6, 14, "init-capture and std::exchange", "set the compiler to C++14 or later");
+#endif
+#endif
+
+#if LESSON == 0 || LESSON == 7
+#if TUTORIAL_COMPILER_STD >= 17
+    completed += l07::run(kLastLesson) ? 1 : 0;
+#else
+    tut::unavailable(7, 17, "guaranteed copy elision and node handles", "set the compiler to C++17 or later");
+#endif
+#endif
+
+#if LESSON == 0 || LESSON == 8
+#if TUTORIAL_COMPILER_STD >= 20
+    completed += l08::run(kLastLesson) ? 1 : 0;
+#else
+    tut::unavailable(8, 20, "constraining forwarding constructors, pack init-capture", "set the compiler to C++20 or later");
+#endif
+#endif
+
+#if LESSON == 0 || LESSON == 9
+#if TUTORIAL_COMPILER_STD >= 23
+    completed += l09::run(kLastLesson) ? 1 : 0;
+#else
+    tut::unavailable(9, 23, "std::move_only_function and deducing this", "set the compiler to C++23 or later");
+#endif
+#endif
+
+#if LESSON == 0 || LESSON == 10
+#if TUTORIAL_COMPILER_STD >= 11
+    completed += l10::run(kLastLesson) ? 1 : 0;
+#else
+    tut::unavailable(10, 11, "capstone: moving big data instead of copying it", "set the compiler to C++11 or later");
+#endif
+#endif
+
+#if LESSON == 0
+    std::cout << '\n' << tut::BOLD << completed << " of " << kLastLesson << " lessons complete." << tut::RESET << '\n';
+#elif LESSON < 0 || LESSON > 10
     std::cout << '\n'
-              << "---- " << tut::tag(std_) << (number < 10 ? " L0" : " L") << number
-              << "  not compiled: needs C++" << std_ << ", compiler is C++" << TUTORIAL_COMPILER_STD
-              << '\n';
-}
-
-} // namespace
-
-int main(int argc, char* argv[])
-{
-    int only = 0;
-    for (int i = 1; i < argc; ++i) {
-        if (std::strcmp(argv[i], "-t") == 0)
-            tut::Tracked::trace(true);
-        else
-            only = std::atoi(argv[i]);
-    }
-    (void)&skipped;   // silence "unused function" when every lesson is compiled
-
-    std::cout << "#############################################################\n"
-              << "#  move semantics tutorial\n"
-              << "#  Compiler standard : C++" << TUTORIAL_COMPILER_STD
-              << "   (__cplusplus / _MSVC_LANG = " << TUTORIAL_CPLUSPLUS << "L)\n"
-              << "#  Lessons compiled  : C++11 ... C++" << TUTORIAL_COMPILER_STD << '\n'
-              << "#############################################################\n";
-
-#if TUTORIAL_INCLUDE(11)
-    run_lesson(1, only, &l01_cpp11_rvalue_references::run);
-    run_lesson(2, only, &l02_cpp11_move_operations::run);
-    run_lesson(3, only, &l03_cpp11_std_move::run);
-    run_lesson(4, only, &l04_cpp11_perfect_forwarding::run);
-    run_lesson(5, only, &l05_cpp11_move_aware_library::run);
+              << tut::RED << "There is no lesson " << LESSON << ". Lessons 1 to " << kLastLesson
+              << " are available - see CurrentLesson.h." << tut::RESET << '\n';
 #endif
-
-#if TUTORIAL_INCLUDE(14)
-    run_lesson(6, only, &l06_cpp14_move_improvements::run);
-#else
-    skipped(6, 14);
-#endif
-
-#if TUTORIAL_INCLUDE(17)
-    run_lesson(7, only, &l07_cpp17_guaranteed_elision::run);
-#else
-    skipped(7, 17);
-#endif
-
-#if TUTORIAL_INCLUDE(20)
-    run_lesson(8, only, &l08_cpp20_move_improvements::run);
-#else
-    skipped(8, 20);
-#endif
-
-#if TUTORIAL_INCLUDE(23)
-    run_lesson(9, only, &l09_cpp23_move_improvements::run);
-#else
-    skipped(9, 23);
-#endif
-
-#if TUTORIAL_INCLUDE(11)
-    run_lesson(10, only, &l10_pitfalls::run);
-#endif
-
-#if TUTORIAL_INCLUDE(17)
-    run_lesson(11, only, &l11_capstone::run);
-#else
-    skipped(11, 17);
-#endif
-
-    std::cout << "\n#############################################################\n"
-              << "#  Lessons run: " << g_lessonsRun << "   not compiled: " << g_lessonsSkipped
-              << "   (compiler C++" << TUTORIAL_COMPILER_STD << ")\n"
-              << "#############################################################\n";
+    (void)completed;
     return 0;
 }

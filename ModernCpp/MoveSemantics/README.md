@@ -1,173 +1,93 @@
-# MoveSemantics: rvalue references, move semantics and perfect forwarding, C++11 to C++23
+# MoveSemantics: learn move semantics by fixing and completing code
 
-Each lesson in `lessons/` is one chapter. Read it from top to bottom, then run it.
-`Tracked.h` defines a type that counts every copy and move, so the output shows
-what each line of code really did, e.g.
+A hands-on tutorial on move semantics, from C++11 to C++23. You don't read about
+each feature: you fix code that doesn't compile, or complete code that gives
+the wrong answer, and the program tells you when you got it right.
 
-    [C++11]    push_back(Tracked("pushed")) ............. 0 copies, 1 move
-    [C++11]    emplace_back("emplaced") ................. 0 copies, 0 moves
+## How it works
 
-| Lesson | Standard | Topic |
-|---|---|---|
-| L01 | C++11 | value categories, rvalue references, binding rules, ref-qualified members |
-| L02 | C++11 | move constructor and assignment, rule of five / zero, when moves are *not* generated |
-| L03 | C++11 | `std::move` is a cast, sink parameters, moved-from state, `noexcept` and `vector` growth |
-| L04 | C++11 | perfect forwarding: forwarding references, reference collapsing, `std::forward`, `emplace_back` |
-| L05 | C++11 | the move-aware library: `unique_ptr`, `swap`, move iterators, moving containers |
-| L06 | C++14 | init-capture `[p = std::move(p)]`, `std::exchange`, `make_unique`, `decltype(auto)` |
-| L07 | C++17 | guaranteed copy elision, non-movable factories, map node handles, `try_emplace` |
-| L08 | C++20 | more implicit moves, pack init-capture, concepts (`std::movable`) |
-| L09 | C++23 | deducing `this`, `std::forward_like`, `std::move_only_function`, `auto(x)` |
-| L10 | C++11 | pitfalls: use after move, forwarding twice, constructor hijacking, `return std::move` |
-| L11 | C++17 | capstone: an audio pipeline - copy style vs move style |
+1. **Pick a lesson** in `CurrentLesson.h`:
 
-## The concept and how it evolved
+   ```cpp
+   #define LESSON 1
+   ```
 
-Move semantics let an object hand over its resources (heap memory, a file, a
-socket) instead of copying them. C++11 built the mechanism; every later
-standard removed copies and moves that the compiler can see aren't needed.
+   Only that lesson is compiled and run, so you can take lessons in order or
+   pick any single one, and an unsolved lesson never blocks another.
+   `LESSON 0` compiles and runs every lesson.
 
-**C++11: the foundation (L01 - L05)**
-- Value categories: an *lvalue* has an identity (a variable), a *prvalue* is a
-  temporary, and an *xvalue* is an expiring object such as `std::move(x)`.
-- The rvalue reference `T&&` binds only to rvalues, so a function taking
-  `T&&` may steal from its argument. A *named* rvalue reference is an lvalue.
-- The move constructor and move assignment steal the resource and leave the
-  source empty but valid. Rule of five; better, rule of zero. A user-declared
-  destructor or copy operation stops the compiler from generating moves, so
-  "moves" quietly become copies.
-- `std::move` moves nothing: it is a cast to an rvalue. On a `const` object it
-  gives `const T&&`, which copies. `std::vector` only moves its elements when
-  it grows if the move constructor is `noexcept`.
-- Perfect forwarding: a *forwarding reference* (`T&&` with a deduced `T`, or
-  `auto&&`), reference collapsing and `std::forward<T>` pass an argument on
-  with its original value category. `std::vector<T>&&` and `const T&&` are not
-  forwarding references.
-- The library: move-only `std::unique_ptr`, O(1) container moves, `std::swap`
-  by moves, the `std::move` algorithm, move iterators and `emplace_back`.
+2. **Build.** A lesson may start with compile errors on purpose. Read the
+   messages in the Error List, find the exercise in `lessons/Lxx_*.h`, and fix
+   the code. The comments say what to change and what to leave alone.
 
-**C++14: filling the gaps (L06)**
-- Init-capture `[p = std::move(ptr)]` moves objects into lambdas.
-- `std::make_unique`, `std::exchange` for tidy move operations,
-  `decltype(auto)` to forward return values, and generic lambdas with
-  `std::forward<decltype(x)>(x)`.
+3. **Run.** Once the lesson builds, every exercise reports its result:
 
-**C++17: fewer moves (L07)**
-- Guaranteed copy elision: a prvalue initialises its destination directly, so
-  returning `T(args)` needs no copy or move constructor at all. Returning a
-  *named* local (NRVO) is still optional.
-- Map/set node handles move elements between containers without touching
-  them; `try_emplace` doesn't steal from its arguments when the key exists.
+   | Colour | Meaning |
+   |---|---|
+   | green `PASS` | solved |
+   | red `TODO` | not solved yet - shows your value and the expected one |
+   | yellow `Hint` | a nudge for an exercise that is still red |
 
-**C++20: more implicit moves (L08)**
-- `return x;` also moves when `x` is an rvalue-reference parameter.
-- A whole parameter pack can be moved into a lambda:
-  `[...args = std::forward<Args>(args)]`.
-- Concepts (`std::movable`, `std::copyable`) and `requires` clauses constrain
-  forwarding templates, with short error messages.
+   When everything is green the lesson prints **Lesson N complete!** and tells
+   you which lesson to set next.
 
-**C++23: forwarding the object itself (L09)**
-- Simpler implicit move: a returned name is an rvalue even when the function
-  returns `T&&`.
-- Deducing `this` (`this Self&& self`): one member function forwards the
-  object itself, replacing `&` / `const&` / `&&` overloads.
-  `std::forward_like` forwards a member with its owner's value category.
-- `std::move_only_function` stores move-only callables, and `auto(x)` makes an
-  explicit copy.
+## Two kinds of exercise
 
-**Pitfalls (L10)**
-- Using an object after moving from it, or forwarding the same argument twice.
-- A forwarding constructor can hijack the copy constructor; constrain it.
-- `return std::move(local);` prevents elision and costs a move.
-- `std::move` through a `const` reference copies, and `std::move` doesn't
-  extend a temporary's lifetime.
+- **Fix the compile error.** The lesson won't build until you understand the
+  rule the compiler is enforcing. Once it builds, the program runs and
+  confirms the fix.
+- **Complete the code.** The lesson builds from the start. Replace the
+  `// TODO` placeholder; the program checks your result each time you run it.
 
-## Choosing the lessons: the compiler standard
+## Lessons
 
-Project Properties > C/C++ > Language > C++ Language Standard decides which
-lessons are compiled:
+| Lesson | Standard | Topic | Concept and solutions |
+|---|---|---|---|
+| 1 | C++11 | lvalues, rvalues and rvalue references | [docs/Lesson01_RvalueReferences.md](docs/Lesson01_RvalueReferences.md) |
+| 2 | C++11 | move constructor and move assignment; rule of zero/five | [docs/Lesson02_MoveOperations.md](docs/Lesson02_MoveOperations.md) |
+| 3 | C++11 | `std::move` and move-only types (`std::unique_ptr`) | [docs/Lesson03_StdMove.md](docs/Lesson03_StdMove.md) |
+| 4 | C++11 | `noexcept` moves, `std::vector` growth, `emplace_back` | [docs/Lesson04_NoexceptAndVector.md](docs/Lesson04_NoexceptAndVector.md) |
+| 5 | C++11 | forwarding references and `std::forward` | [docs/Lesson05_PerfectForwarding.md](docs/Lesson05_PerfectForwarding.md) |
+| 6 | C++14 | init-capture and `std::exchange` | [docs/Lesson06_InitCaptureExchange.md](docs/Lesson06_InitCaptureExchange.md) |
+| 7 | C++17 | guaranteed copy elision and node handles | [docs/Lesson07_GuaranteedElision.md](docs/Lesson07_GuaranteedElision.md) |
+| 8 | C++20 | constraining forwarding constructors, pack init-capture | [docs/Lesson08_ConstrainedForwarding.md](docs/Lesson08_ConstrainedForwarding.md) |
+| 9 | C++23 | `std::move_only_function` and deducing `this` | [docs/Lesson09_MoveOnlyFunction.md](docs/Lesson09_MoveOnlyFunction.md) |
+| 10 | C++11 | **Capstone:** moving big data - an audio chain, a game inventory, matrices | [docs/Lesson10_Capstone.md](docs/Lesson10_Capstone.md) |
 
-| Compiler setting | Lessons compiled |
+A lesson that needs a newer standard than the one you build with prints
+"Not available" in yellow instead of failing. Lesson 9 also checks that your
+compiler and library support each feature.
+
+Many exercises use `tut::Tracked` (in `Tracked.h`), a small type that counts
+its copies and moves, so the program can tell you whether your code copied.
+
+Each lesson's document explains the concept, the error messages you will
+meet, and the solutions. Try the exercises before you read it.
+
+## How move semantics evolved
+
+| Standard | What changed |
 |---|---|
-| C++14 | L01 - L06, L10 |
-| C++17 | L01 - L07, L10, L11 |
-| C++20 | L01 - L08, L10, L11 |
-| C++23 (`/std:c++latest`) | L01 - L11 |
+| C++11 | Rvalue references `T&&`, move constructor/assignment, `std::move`, `std::forward` and forwarding references, `noexcept`; move-aware library: `std::unique_ptr`, `emplace_back`, movable containers and streams |
+| C++14 | Init-capture `[x = std::move(x)]`, `std::exchange`, `std::make_unique` |
+| C++17 | Guaranteed copy elision for prvalues; node handles (`extract`/`insert`) for maps and sets |
+| C++20 | Concepts to constrain forwarding constructors; pack init-capture `[...args = std::forward<Args>(args)]`; more implicit moves on `return` and `throw` (P1825) |
+| C++23 | `std::move_only_function`; deducing `this` (one function for `&` and `&&`); simpler implicit move (P2266) |
 
-Some C++23 features aren't in every compiler yet. Those parts of L09 check a
-feature-test macro and print "skipped" instead of failing to build.
+The idea stayed the same since C++11: copying is for when both objects must
+live on; when the source is about to vanish, take its resources instead. Later
+standards made moves happen automatically in more places and removed
+boilerplate.
 
-Visual Studio has no C++11 setting (its oldest is C++14). To compile as C++11,
-use GCC or Clang, in WSL or on godbolt.org:
+## Compilers
 
-    g++ -std=c++11 MoveSemantics.cpp
-
-## Forced errors: `TUTORIAL_FORCE_ERRORS` in `TutorialConfig.h`
-
-| Value | Effect |
-|---|---|
-| `0` | build and run normally (default) |
-| `1` | also compile the **ERROR DEMO** snippets |
-
-Each demo sits next to the code it is about. It is labelled `[L01-E1]`,
-`[L01-E2]` and so on, and says which standards it fails in:
-
-- `fails in: every standard`: a common mistake, always an error.
-- `fails in: C++11, C++14` (or a similar range): an error under an older
-  compiler setting that compiles cleanly under a newer one. For example
-  `[L02-E2]` (returning a non-movable type) fails in C++14 and compiles in
-  C++17, which is guaranteed copy elision at work.
-
-## Building with CMake and Clang (and VS Code)
-
-`CMakeLists.txt` and `CMakePresets.json` build the same code with Clang.
-The Visual Studio project is unchanged, so you can use either.
-
-| Preset | Where | Standards |
-|---|---|---|
-| `windows-clang-cpp14` ... `windows-clang-cpp23` | Windows: clang-cl with Microsoft's standard library | C++14 - C++23 |
-| `clang-cpp11` ... `clang-cpp23` | WSL, Linux, macOS: clang++ | C++11 - C++23 |
-
-**Windows setup (once).** In the Visual Studio Installer, under
-*Desktop development with C++*, tick **C++ Clang Compiler for Windows** and
-**C++ CMake tools for Windows**.
-
-**In VS Code**
-1. Install the extensions *CMake Tools* and *C/C++*.
-2. Open the `MoveSemantics` folder.
-3. Click the **CMake** icon in the Activity Bar. Under **Project Status**,
-   pick a configure preset, e.g. *Clang (Windows) C++20*.
-4. Use the **Build**, **Debug** and **Launch** buttons there, or the
-   Command Palette: *CMake: Build*, *CMake: Debug*, *CMake: Run Without Debugging*.
-   (The editor's own Run button and F5 compile a single file; they don't use
-   the preset.)
-5. Optional - to use F5, create `.vscode/launch.json`:
-
-```json
-{
-  "version": "0.2.0",
-  "configurations": [
-    {
-      "name": "MoveSemantics (CMake preset)",
-      "type": "cppvsdbg",
-      "request": "launch",
-      "program": "${command:cmake.launchTargetPath}",
-      "args": [],
-      "cwd": "${workspaceFolder}",
-      "console": "integratedTerminal"
-    }
-  ]
-}
-```
-
-**In a terminal** (on Windows: a *Developer PowerShell for VS*)
-
-    cmake --preset windows-clang-cpp20
-    cmake --build --preset windows-clang-cpp20
-    build\windows-clang-cpp20\MoveSemantics.exe
-
-## Running
-
-    MoveSemantics.exe          all compiled lessons
-    MoveSemantics.exe 4        only lesson L04
-    MoveSemantics.exe 4 -t     ...and print every copy and move as it happens
+- **Visual Studio:** set the standard in Project Properties > C/C++ >
+  Language > C++ Language Standard. Visual Studio has no C++11 setting, so
+  the C++11 lessons build as C++14 there. Their exercises are still written
+  the C++11 way.
+- **CMake / VS Code:** the presets in `CMakePresets.json` pick the compiler
+  and standard, e.g. `windows-clang-cpp20`, or `clang-cpp11` in WSL or Linux.
+  In VS Code, use the CMake side panel's Build and Launch buttons.
+- **C++23 lesson** needs a recent compiler: Clang 18+ or GCC 14+ with
+  `-std=c++2b`; in Visual Studio, the "Preview - Latest Working Draft" standard.
+- Old files from the first version of this tutorial are in `_archive_v1/`.

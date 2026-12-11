@@ -110,7 +110,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <LanguageStandard>stdcpp20</LanguageStandard>
+      <LanguageStandard>stdcpp23</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -142,25 +142,34 @@
     <ClCompile Include="MoveSemantics.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="TutorialConfig.h" />
-    <ClInclude Include="Lesson.h" />
+    <ClInclude Include="CurrentLesson.h" />
+    <ClInclude Include="Tutorial.h" />
     <ClInclude Include="Tracked.h" />
     <ClInclude Include="lessons\L01_Cpp11_RvalueReferences.h" />
     <ClInclude Include="lessons\L02_Cpp11_MoveOperations.h" />
     <ClInclude Include="lessons\L03_Cpp11_StdMove.h" />
-    <ClInclude Include="lessons\L04_Cpp11_PerfectForwarding.h" />
-    <ClInclude Include="lessons\L05_Cpp11_MoveAwareLibrary.h" />
-    <ClInclude Include="lessons\L06_Cpp14_MoveImprovements.h" />
+    <ClInclude Include="lessons\L04_Cpp11_NoexceptAndVector.h" />
+    <ClInclude Include="lessons\L05_Cpp11_PerfectForwarding.h" />
+    <ClInclude Include="lessons\L06_Cpp14_InitCaptureExchange.h" />
     <ClInclude Include="lessons\L07_Cpp17_GuaranteedElision.h" />
-    <ClInclude Include="lessons\L08_Cpp20_MoveImprovements.h" />
-    <ClInclude Include="lessons\L09_Cpp23_MoveImprovements.h" />
-    <ClInclude Include="lessons\L10_Pitfalls.h" />
-    <ClInclude Include="lessons\L11_Capstone.h" />
+    <ClInclude Include="lessons\L08_Cpp20_ConstrainedForwarding.h" />
+    <ClInclude Include="lessons\L09_Cpp23_MoveOnlyFunction.h" />
+    <ClInclude Include="lessons\L10_Capstone.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="README.md" />
     <None Include="CMakeLists.txt" />
     <None Include="CMakePresets.json" />
+    <None Include="docs\Lesson01_RvalueReferences.md" />
+    <None Include="docs\Lesson02_MoveOperations.md" />
+    <None Include="docs\Lesson03_StdMove.md" />
+    <None Include="docs\Lesson04_NoexceptAndVector.md" />
+    <None Include="docs\Lesson05_PerfectForwarding.md" />
+    <None Include="docs\Lesson06_InitCaptureExchange.md" />
+    <None Include="docs\Lesson07_GuaranteedElision.md" />
+    <None Include="docs\Lesson08_ConstrainedForwarding.md" />
+    <None Include="docs\Lesson09_MoveOnlyFunction.md" />
+    <None Include="docs\Lesson10_Capstone.md" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

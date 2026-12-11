@@ -139,25 +139,37 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="TutorialConfig.h" />
-    <ClInclude Include="Lesson.h" />
-    <ClInclude Include="lessons\L01_Cpp11_Basics.h" />
-    <ClInclude Include="lessons\L02_Cpp11_LiteralTypes.h" />
-    <ClInclude Include="lessons\L03_Cpp14_RelaxedConstexpr.h" />
-    <ClInclude Include="lessons\L04_Cpp17_IfConstexpr.h" />
-    <ClInclude Include="lessons\L05_Cpp17_LambdasAndInline.h" />
-    <ClInclude Include="lessons\L06_Cpp20_Consteval.h" />
-    <ClInclude Include="lessons\L07_Cpp20_Constinit.h" />
-    <ClInclude Include="lessons\L08_Cpp20_IsConstantEvaluated.h" />
-    <ClInclude Include="lessons\L09_Cpp20_ConstexprAllocation.h" />
-    <ClInclude Include="lessons\L10_Cpp20_VirtualTryUnion.h" />
+    <ClInclude Include="CurrentLesson.h" />
+    <ClInclude Include="Tutorial.h" />
+    <ClInclude Include="lessons\L01_Cpp11_ConstVsConstexpr.h" />
+    <ClInclude Include="lessons\L02_Cpp11_ConstexprFunctions.h" />
+    <ClInclude Include="lessons\L03_Cpp11_LiteralTypes.h" />
+    <ClInclude Include="lessons\L04_Cpp14_RelaxedConstexpr.h" />
+    <ClInclude Include="lessons\L05_Cpp17_IfConstexpr.h" />
+    <ClInclude Include="lessons\L06_Cpp17_ConstexprLambdas.h" />
+    <ClInclude Include="lessons\L07_Cpp20_Consteval.h" />
+    <ClInclude Include="lessons\L08_Cpp20_Constinit.h" />
+    <ClInclude Include="lessons\L09_Cpp20_IsConstantEvaluated.h" />
+    <ClInclude Include="lessons\L10_Cpp20_ConstexprAllocation.h" />
     <ClInclude Include="lessons\L11_Cpp23_IfConsteval.h" />
     <ClInclude Include="lessons\L12_Cpp23_RelaxedRules.h" />
-    <ClInclude Include="lessons\L13_Pitfalls.h" />
-    <ClInclude Include="lessons\L14_Capstone.h" />
+    <ClInclude Include="lessons\L13_Capstone.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="README.md" />
+    <None Include="docs\Lesson01_ConstVsConstexpr.md" />
+    <None Include="docs\Lesson02_ConstexprFunctions.md" />
+    <None Include="docs\Lesson03_LiteralTypes.md" />
+    <None Include="docs\Lesson04_RelaxedConstexpr.md" />
+    <None Include="docs\Lesson05_IfConstexpr.md" />
+    <None Include="docs\Lesson06_ConstexprLambdas.md" />
+    <None Include="docs\Lesson07_Consteval.md" />
+    <None Include="docs\Lesson08_Constinit.md" />
+    <None Include="docs\Lesson09_IsConstantEvaluated.md" />
+    <None Include="docs\Lesson10_ConstexprAllocation.md" />
+    <None Include="docs\Lesson11_IfConsteval.md" />
+    <None Include="docs\Lesson12_RelaxedRules.md" />
+    <None Include="docs\Lesson13_Capstone.md" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="ConstExpr.cpp" />

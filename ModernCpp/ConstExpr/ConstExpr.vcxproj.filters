@@ -13,6 +13,9 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{5A1C3E7B-2D4F-4B8A-9E61-7C0D2B9F4A15}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Header Files\Lessons">
       <UniqueIdentifier>{7B1E2C55-3D7A-4E2B-9C61-5A0F3B8D4E21}</UniqueIdentifier>
     </Filter>
@@ -23,40 +26,40 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="TutorialConfig.h">
+    <ClInclude Include="CurrentLesson.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Lesson.h">
+    <ClInclude Include="Tutorial.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="lessons\L01_Cpp11_Basics.h">
+    <ClInclude Include="lessons\L01_Cpp11_ConstVsConstexpr.h">
       <Filter>Header Files\Lessons</Filter>
     </ClInclude>
-    <ClInclude Include="lessons\L02_Cpp11_LiteralTypes.h">
+    <ClInclude Include="lessons\L02_Cpp11_ConstexprFunctions.h">
       <Filter>Header Files\Lessons</Filter>
     </ClInclude>
-    <ClInclude Include="lessons\L03_Cpp14_RelaxedConstexpr.h">
+    <ClInclude Include="lessons\L03_Cpp11_LiteralTypes.h">
       <Filter>Header Files\Lessons</Filter>
     </ClInclude>
-    <ClInclude Include="lessons\L04_Cpp17_IfConstexpr.h">
+    <ClInclude Include="lessons\L04_Cpp14_RelaxedConstexpr.h">
       <Filter>Header Files\Lessons</Filter>
     </ClInclude>
-    <ClInclude Include="lessons\L05_Cpp17_LambdasAndInline.h">
+    <ClInclude Include="lessons\L05_Cpp17_IfConstexpr.h">
       <Filter>Header Files\Lessons</Filter>
     </ClInclude>
-    <ClInclude Include="lessons\L06_Cpp20_Consteval.h">
+    <ClInclude Include="lessons\L06_Cpp17_ConstexprLambdas.h">
       <Filter>Header Files\Lessons</Filter>
     </ClInclude>
-    <ClInclude Include="lessons\L07_Cpp20_Constinit.h">
+    <ClInclude Include="lessons\L07_Cpp20_Consteval.h">
       <Filter>Header Files\Lessons</Filter>
     </ClInclude>
-    <ClInclude Include="lessons\L08_Cpp20_IsConstantEvaluated.h">
+    <ClInclude Include="lessons\L08_Cpp20_Constinit.h">
       <Filter>Header Files\Lessons</Filter>
     </ClInclude>
-    <ClInclude Include="lessons\L09_Cpp20_ConstexprAllocation.h">
+    <ClInclude Include="lessons\L09_Cpp20_IsConstantEvaluated.h">
       <Filter>Header Files\Lessons</Filter>
     </ClInclude>
-    <ClInclude Include="lessons\L10_Cpp20_VirtualTryUnion.h">
+    <ClInclude Include="lessons\L10_Cpp20_ConstexprAllocation.h">
       <Filter>Header Files\Lessons</Filter>
     </ClInclude>
     <ClInclude Include="lessons\L11_Cpp23_IfConsteval.h">
@@ -65,12 +68,48 @@
     <ClInclude Include="lessons\L12_Cpp23_RelaxedRules.h">
       <Filter>Header Files\Lessons</Filter>
     </ClInclude>
-    <ClInclude Include="lessons\L13_Pitfalls.h">
-      <Filter>Header Files\Lessons</Filter>
-    </ClInclude>
-    <ClInclude Include="lessons\L14_Capstone.h">
+    <ClInclude Include="lessons\L13_Capstone.h">
       <Filter>Header Files\Lessons</Filter>
     </ClInclude>
     <None Include="README.md" />
+    <None Include="docs\Lesson01_ConstVsConstexpr.md">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="docs\Lesson02_ConstexprFunctions.md">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="docs\Lesson03_LiteralTypes.md">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="docs\Lesson04_RelaxedConstexpr.md">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="docs\Lesson05_IfConstexpr.md">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="docs\Lesson06_ConstexprLambdas.md">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="docs\Lesson07_Consteval.md">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="docs\Lesson08_Constinit.md">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="docs\Lesson09_IsConstantEvaluated.md">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="docs\Lesson10_ConstexprAllocation.md">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="docs\Lesson11_IfConsteval.md">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="docs\Lesson12_RelaxedRules.md">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="docs\Lesson13_Capstone.md">
+      <Filter>Docs</Filter>
+    </None>
   </ItemGroup>
 </Project>

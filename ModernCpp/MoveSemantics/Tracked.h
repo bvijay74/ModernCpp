@@ -40,7 +40,7 @@ public:
     }
 
     // noexcept matters: std::vector only moves elements during reallocation if
-    // the move constructor can't throw (L03).
+    // the move constructor can't throw (lesson 4).
     Tracked(Tracked&& other) noexcept : name_(std::move(other.name_))
     {
         other.name_ = "<moved-from>";
