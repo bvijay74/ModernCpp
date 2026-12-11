@@ -1,7 +1,8 @@
 # Lesson 10 [C++20]: `std::vector` and `std::string` at compile time
 
 > Try the exercises in `lessons/L10_Cpp20_ConstexprAllocation.h` first.
-> This page explains the concept, then gives the solutions.
+> This page explains the concept, then gives the solutions, hidden until you
+> click **Solution**.
 
 ## The concept
 
@@ -27,6 +28,9 @@ checks `__cpp_lib_constexpr_vector` and `__cpp_lib_constexpr_string` and shows
 
 ## Exercise 10.1: a vector that outlives compile time
 
+`kPrimes` tries to keep a `std::vector` built at compile time in the running
+program. The program only needs the number of primes, not the vector itself.
+
 **What you see:**
 
 ```
@@ -38,17 +42,26 @@ note: heap allocation performed here
 **Why:** `kPrimes` would hold memory allocated by the compiler in the running
 program.
 
-**Solution:** only keep the number. Delete `kPrimes` and write:
+<details>
+<summary><b>Solution</b></summary>
+
+Only keep the number. Delete `kPrimes` and write:
 
 ```cpp
 constexpr std::size_t kPrimeCount = first_primes().size();
 ```
 
+</details>
+
 ## Exercise 10.2: a vector inside a `constexpr` function
+
+Store the numbers 1 to n in a `std::vector` inside a `constexpr` function,
+then add them up. The vector is created and destroyed during compilation.
 
 **What you see:** red `TODO` lines, e.g. `sum_via_vector(10) = 0, expected 55`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr int sum_via_vector(int n)
@@ -67,15 +80,23 @@ The vector is destroyed at the end of the function, so its memory is freed
 before the evaluation ends. (`std::accumulate` from `<numeric>` is also
 `constexpr` in C++20.)
 
+</details>
+
 ## Exercise 10.3: a string
+
+Append "20" to a `std::string` at compile time and return the length of the
+result.
 
 **What you see:** a red `TODO` line `joined_length() = 3, expected 5`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 text += "20";
 ```
+
+</details>
 
 ## Takeaways
 

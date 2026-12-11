@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{5A1C3E7B-2D4F-4B8A-9E61-7C0D2B9F4A15}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Lessons">
+      <UniqueIdentifier>{7B1E2C55-3D7A-4E2B-9C61-5A0F3B8D4E21}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Lambdas.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="CurrentLesson.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Tutorial.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="lessons\L01_Cpp11_LambdaBasics.h">
+      <Filter>Header Files\Lessons</Filter>
+    </ClInclude>
+    <ClInclude Include="lessons\L02_Cpp11_LambdaObjects.h">
+      <Filter>Header Files\Lessons</Filter>
+    </ClInclude>
+    <ClInclude Include="lessons\L03_Cpp14_GenericLambdas.h">
+      <Filter>Header Files\Lessons</Filter>
+    </ClInclude>
+    <ClInclude Include="lessons\L04_Cpp17_CaptureThisOverloaded.h">
+      <Filter>Header Files\Lessons</Filter>
+    </ClInclude>
+    <ClInclude Include="lessons\L05_Cpp20_TemplateLambdas.h">
+      <Filter>Header Files\Lessons</Filter>
+    </ClInclude>
+    <ClInclude Include="lessons\L06_Cpp23_RecursiveLambdas.h">
+      <Filter>Header Files\Lessons</Filter>
+    </ClInclude>
+    <ClInclude Include="lessons\L07_Capstone.h">
+      <Filter>Header Files\Lessons</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" />
+    <None Include="CMakeLists.txt" />
+    <None Include="CMakePresets.json" />
+    <None Include="docs\Lesson01_LambdaBasics.md">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="docs\Lesson02_LambdaObjects.md">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="docs\Lesson03_GenericLambdas.md">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="docs\Lesson04_CaptureThisOverloaded.md">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="docs\Lesson05_TemplateLambdas.md">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="docs\Lesson06_RecursiveLambdas.md">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="docs\Lesson07_Capstone.md">
+      <Filter>Docs</Filter>
+    </None>
+  </ItemGroup>
+</Project>

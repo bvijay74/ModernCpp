@@ -1,7 +1,8 @@
 # Lesson 2 [C++11]: `constexpr` functions
 
 > Try the exercises in `lessons/L02_Cpp11_ConstexprFunctions.h` first.
-> This page explains the concept, then gives the solutions.
+> This page explains the concept, then gives the solutions, hidden until you
+> click **Solution**.
 
 ## The concept
 
@@ -43,6 +44,9 @@ Visual Studio has no C++11 mode, so it accepts a loop here; build with
 
 ## Exercise 2.1: an ordinary function in `static_assert`
 
+`square()` is an ordinary function, but a `static_assert` calls it. Change the
+function so that the compiler may call it while compiling.
+
 **What you see:**
 
 ```
@@ -53,7 +57,8 @@ note: non-constexpr function 'square' cannot be used in a constant expression
 **Why:** the compiler has to call `square(12)` while compiling, and it may
 only call `constexpr` functions.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr int square(int x) { return x * x; }
@@ -62,7 +67,12 @@ constexpr int square(int x) { return x * x; }
 The program then also calls `square(seven)` at runtime, with a value the
 compiler can't see: the same function works both ways.
 
+</details>
+
 ## Exercise 2.2: a `constexpr` function calling an ordinary one
+
+`quadruple()` is already `constexpr`, but the build still fails when it is
+used at compile time. Look at what it calls.
 
 **What you see:**
 
@@ -75,17 +85,25 @@ note: in call to 'quadruple(4)'
 **Why:** `quadruple` is `constexpr`, but it calls `twice`, which isn't. The
 "in call to" note shows the chain the compiler followed.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr int twice(int x) { return 2 * x; }
 ```
 
+</details>
+
 ## Exercise 2.3: a branch with `?:`
+
+Write `absolute()` as a single `return` statement, as C++11 requires for
+`constexpr` functions. The compiler computes the result and the program prints
+it.
 
 **What you see:** red `TODO` lines, e.g. `absolute(-5) = -5, expected 5`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr int absolute(int x)
@@ -94,11 +112,17 @@ constexpr int absolute(int x)
 }
 ```
 
+</details>
+
 ## Exercise 2.4: a loop with recursion
+
+Write `factorial()` without a loop: a C++11 `constexpr` function can't contain
+one. The function may call itself.
 
 **What you see:** red `TODO` lines, e.g. `factorial(5) = 5, expected 120`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr int factorial(int n)
@@ -110,6 +134,8 @@ constexpr int factorial(int n)
 `factorial(5)` becomes `5 * factorial(4)`, then `5 * 4 * factorial(3)`, and so
 on until `factorial(1)` returns 1. The compiler does all of this while
 building, because `fact5` is a `constexpr` variable.
+
+</details>
 
 ## Takeaways
 

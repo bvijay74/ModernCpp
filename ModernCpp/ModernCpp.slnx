@@ -5,4 +5,7 @@
   </Configurations>
   <Project Path="ConstExpr/ConstExpr.vcxproj" Id="1c6aac15-e2b3-4bf9-90eb-7817d7542695" />
   <Project Path="MoveSemantics/MoveSemantics.vcxproj" Id="7e0df3fc-038d-4a6b-8382-18b070db243d" />
+  <Project Path="SmartPointers/SmartPointers.vcxproj" Id="3f6b2a91-5c4e-4d8a-b7e2-9a1c0d5e6f42" />
+  <Project Path="Lambdas/Lambdas.vcxproj" Id="8d2c4f17-6a3b-4e9c-a1d5-2b7e0f3c9a64" />
+  <Project Path="Containers/Containers.vcxproj" Id="c51e7a38-2f94-4b06-9d8e-6a3f1b2c7d85" />
 </Solution>

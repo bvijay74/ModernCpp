@@ -1,7 +1,8 @@
 # Lesson 7 [C++20]: `consteval`
 
 > Try the exercises in `lessons/L07_Cpp20_Consteval.h` first.
-> This page explains the concept, then gives the solutions.
+> This page explains the concept, then gives the solutions, hidden until you
+> click **Solution**.
 
 ## The concept
 
@@ -21,6 +22,9 @@ running program. C++20's `std::format` uses this to check format strings.
 
 ## Exercise 7.1: a runtime argument
 
+`cube()` is `consteval`, so every call needs arguments that are known at
+compile time. `side` holds the right value, but the compiler can't use it.
+
 **What you see:**
 
 ```
@@ -28,13 +32,22 @@ error: call to consteval function 'l07::cube' is not a constant expression
 note: read of non-const variable 'side' is not allowed in a constant expression
 ```
 
-**Solution:** make the argument a constant.
+<details>
+<summary><b>Solution</b></summary>
+
+Make the argument a constant.
 
 ```cpp
 constexpr int side = 3;
 ```
 
+</details>
+
 ## Exercise 7.2: a `constexpr` function calling a `consteval` one
+
+`cube_plus_one()` is `constexpr` and passes its own parameter to the
+`consteval` `cube()`. Although it is only used at compile time, this doesn't
+compile: change one keyword.
 
 **What you see:**
 
@@ -47,7 +60,10 @@ note: function parameter 'x' with unknown value cannot be used in a constant exp
 assume its parameter `x` is a constant. Calling `cube(x)` inside it isn't
 allowed.
 
-**Solution:** make the caller `consteval` too.
+<details>
+<summary><b>Solution</b></summary>
+
+Make the caller `consteval` too.
 
 ```cpp
 consteval int cube_plus_one(int x) { return cube(x) + 1; }
@@ -57,12 +73,19 @@ C++23 (P2564, "consteval needs to propagate up") does this automatically, but
 only for function templates and lambdas. A plain `constexpr` function like this
 one still has to be marked `consteval` by hand.
 
+</details>
+
 ## Exercise 7.3: rejecting bad values at compile time
+
+Make `checked_percent()` reject values outside 0 to 100. Because the function
+is `consteval`, a rejected value becomes a compile error instead of a runtime
+error.
 
 **What you see:** red `TODO` lines such as
 `checked_percent(150) rejected? = "no", expected "yes"`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 consteval int checked_percent(int p)
@@ -84,6 +107,8 @@ expression, and answers `true` or `false` instead of failing the build.
 Clang and GCC 13+ handle this. Older GCC versions and MSVC report the bad value
 as a hard error even there, so on those compilers the lesson asks you to do
 the `constexpr int bad = ...` test yourself.
+
+</details>
 
 ## Takeaways
 

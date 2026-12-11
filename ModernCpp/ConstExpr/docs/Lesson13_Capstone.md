@@ -1,7 +1,8 @@
 # Lesson 13 [C++17]: capstone, compile-time lookup tables
 
 > Try the exercises in `lessons/L13_Capstone.h` first.
-> This page explains the ideas, then gives the solutions.
+> This page explains the ideas, then gives the solutions, hidden until you
+> click **Solution**.
 
 ## The idea
 
@@ -19,7 +20,12 @@ A piano has 88 keys. Key 1 (A0) sounds at 27.5 Hz. Each key is one
 doubles the frequency. So one semitone multiplies the frequency by the 12th
 root of 2 ≈ 1.059463. Key 49 is A4 = 440 Hz, the note orchestras tune to.
 
-**Solution:**
+**Your task:** Fill `kKeys` with the frequencies of all 88 keys inside the
+immediately invoked lambda: start at 27.5 Hz and multiply by `kSemitone` for
+each next key. The test checks keys 1, 40 (middle C), 49 and 88.
+
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr std::array<double, 88> kKeys = [] {
@@ -35,13 +41,20 @@ Why not `std::pow(2.0, n / 12.0)`? `std::pow` isn't guaranteed to be
 `constexpr` before C++26.
 Multiplying step by step only needs operations the compiler can evaluate.
 
+</details>
+
 ## 13.2 Mathematics: the sieve of Eratosthenes
 
 Mark every number from 2 as prime. Take the next number still marked, and
 un-mark all its multiples. Repeat. What stays marked is prime. There are 25
 primes below 100.
 
-**Solution:**
+**Your task:** Fill `kIsPrime` with the sieve, so that `kIsPrime[n]` is `true`
+exactly for the primes below 100 - all at compile time. The test counts the
+primes and checks 97 and 91 (7 × 13).
+
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr std::array<bool, 100> kIsPrime = [] {
@@ -56,12 +69,18 @@ constexpr std::array<bool, 100> kIsPrime = [] {
 }();
 ```
 
+</details>
+
 ## 13.3 Tennis: calling the points
 
 A game of tennis counts 0, 1, 2, 3 points as "love", "15", "30", "40", and a
 fourth point wins the game (ignoring deuce).
 
-**Solution:**
+**Your task:** Write `point_name()` with a `switch`, so that it returns the
+call for 0 to 4 points.
+
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr const char* point_name(int points)
@@ -78,6 +97,8 @@ constexpr const char* point_name(int points)
 
 `switch` and several `return`s inside a `constexpr` function need C++14
 (lesson 4).
+
+</details>
 
 ## Ideas to extend it
 

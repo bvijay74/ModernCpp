@@ -13,6 +13,13 @@ small lessons:
 |---|---|---|
 | `ConstExpr/` | `constexpr`, `consteval`, `constinit`, `if consteval` | 13 (lesson 13 = capstone) |
 | `MoveSemantics/` | rvalue references, moves, forwarding, `move_only_function` | 10 (lesson 10 = capstone) |
+| `SmartPointers/` | `unique_ptr`, deleters, `shared_ptr`, `weak_ptr`, shared arrays, `out_ptr` | 7 (lesson 7 = capstone) |
+| `Lambdas/` | captures, `std::function`, generic/template lambdas, `[*this]`, deducing `this` | 7 (lesson 7 = capstone) |
+| `Containers/` | `std::array`, unordered containers, map insertion, `contains`/`erase_if`, `mdspan` | 5 (lesson 5 = capstone) |
+
+The repository root (one level above this folder) holds the only README for
+the whole repository: the project list, build steps and test commands. Each
+project has its own README as well.
 
 The learner learns by **fixing compile errors** and **completing code**. The
 program reports progress in colour. Documentation explains the concept and
@@ -29,12 +36,14 @@ v145)** on Windows. He also uses VS Code + CMake, and will test on macOS.
   CurrentLesson.h      #define LESSON n  - the ONE line the learner changes
   Tutorial.h           shared helpers (namespace tut) - identical in every project
   Tracked.h            MoveSemantics only: tut::Tracked counts copies and moves
+  Alive.h              SmartPointers only: tut::Alive counts living objects
   lessons/Lnn_CppXX_Topic.h   one lesson per header, namespace lnn, run(lastLesson)
   docs/LessonNN_Topic.md      concept + error messages + solutions, per lesson
   README.md            how it works, lesson table, how the feature evolved, compilers
   CMakeLists.txt, CMakePresets.json   CMake build (VS Code, macOS, Linux)
   <Project>.vcxproj(.filters)         lists every lesson header and doc
-  _archive_v1/         the first version of the tutorial - keep, don't edit
+  _archive_v1/         ConstExpr, MoveSemantics: the first version - keep, don't
+                       edit, not committed
 tools/check_lessons.py, tools/specs/<Project>.py   automated lesson tests
 ```
 
@@ -95,9 +104,30 @@ inline bool run(int lastLesson)
   games, maths, economics, physics), one per part, kept simple.
 - Each lesson is a short concept comment at the top, then 2–4 exercises.
 - Every lesson has a `docs/LessonNN_*.md`, structured as:
-  - The concept
-  - per exercise: **What you see** (the exact Clang message), **Why**, **Solution**
+  - The concept, including what each function or member used in the lesson
+    **returns** and how it behaves in the edge cases (key already present,
+    empty pointer, ...), not just what it is for
+  - per exercise:
+    - a 1–3 sentence note on the exercise: the situation and the task, without
+      giving the answer away
+    - **What you see** (the exact Clang message, or the red TODO line)
+    - **Why** (for compile errors)
+    - the solution, hidden in a collapsible block that GitHub and VS Code
+      render closed:
+      ```
+      <details>
+      <summary><b>Solution</b></summary>
+
+      ...solution text and code...
+
+      </details>
+      ```
+      The blank lines after `<summary>` and before `</details>` are required,
+      or the Markdown inside isn't rendered.
   - Takeaways
+  - Capstones instead have one section per part: a short background, a
+    `**Your task:**` paragraph saying exactly what to complete and what the
+    test checks, the hidden solution; and "Ideas to extend it" at the end.
 - Each README has a short "how the feature evolved" table, but none for the
   capstone.
 - Write for a learner: short sentences, no jargon without a definition.
@@ -131,7 +161,10 @@ inline bool run(int lastLesson)
 python3 tools/check_lessons.py ConstExpr
 python3 tools/check_lessons.py MoveSemantics
 python3 tools/check_lessons.py ConstExpr --lessons 7 --std 20 23 --show-errors
+python3 tools/check_lessons.py Lambdas --compilers clang++ g++-14 "clang++ -stdlib=libc++"
 ```
+A compiler entry may carry flags. `"clang++ -stdlib=libc++"` tests against
+libc++ (the macOS library) on Linux.
 For every lesson × compiler (clang++, g++) × standard (C++11–23) the script
 checks three states, built from `tools/specs/<Project>.py`:
 - **start** fails to build if the lesson has fix exercises (and builds if not);
@@ -157,13 +190,19 @@ Exercises a compiler can't do or can't check print "Not available" or "Check it
 yourself"; the script then accepts fewer red exercises than `todo`.
 
 Last runs (2026-12-11), all passing:
-- the full matrix with Clang 18.1 and GCC 13.3 on Linux;
-- GCC 11.4 at C++11/17/20, both projects, in the owner's Cowork Linux VM;
-- Visual Studio 2026's bundled Clang 22 on Windows at C++14–23, both projects
+- all five projects, full matrix (C++11–23), on Linux with four toolchains:
+  Clang 18.1 + libstdc++ 14, Clang 18.1 + libc++ 18 (as on macOS),
+  GCC 13.3 and GCC 14.2;
+- GCC 11.4 at C++11/17/20, ConstExpr and MoveSemantics, in the owner's Cowork
+  Linux VM;
+- Visual Studio 2026's bundled Clang 22 on Windows at C++14–23, ConstExpr and
+  MoveSemantics
   (`LESSON 0`: 13 of 13 and 10 of 10). C++11 fails there for every lesson
   because of Microsoft's library, as expected.
 
-macOS (Apple Clang, libc++) has not yet been run through the script.
+SmartPointers, Lambdas and Containers have not been built in Visual Studio
+yet. macOS (Apple Clang) has not been run through the script; libc++ on Linux
+is the closest test so far.
 
 ## Working on the owner's files
 
@@ -171,7 +210,8 @@ macOS (Apple Clang, libc++) has not yet been run through the script.
   `_archive_v1/` (or a new `_archive_vN/`).
 - Before overwriting a file, check whether the owner edited it since it was
   last generated, and keep his changes.
-- Preserve the vcxproj files' encoding (UTF-8 BOM, CRLF). Add new lessons to
+- Preserve the project files' encoding: `.vcxproj` is UTF-8 without BOM,
+  `.vcxproj.filters` has a BOM; both use CRLF. Add new lessons to
   the `ClInclude` group (filter `Header Files\Lessons`) and new docs to the
   `None` group (filter `Docs`).
 - Adding a lesson touches:
@@ -182,3 +222,12 @@ macOS (Apple Clang, libc++) has not yet been run through the script.
   - the vcxproj and filters
   - `tools/specs/<Project>.py`
 - Keep `.vscode/` (launch.json, tasks.json) as the owner set it up.
+- Adding a **project** touches, besides its own files (copy the structure of
+  an existing project, new GUID):
+  - `ModernCpp.slnx`
+  - the repository README's project table and compiler table
+  - this file's project table
+  - `tools/specs/<Project>.py`
+- The git repository is the folder above this one. Git stores LF line endings
+  (Windows checks out CRLF): when committing from Linux/WSL, use
+  `git -c core.autocrlf=true`, so CRLF files don't enter the history.

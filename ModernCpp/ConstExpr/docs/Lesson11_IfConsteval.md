@@ -1,7 +1,8 @@
 # Lesson 11 [C++23]: `if consteval`
 
 > Try the exercises in `lessons/L11_Cpp23_IfConsteval.h` first.
-> This page explains the concept, then gives the solutions.
+> This page explains the concept, then gives the solutions, hidden until you
+> click **Solution**.
 
 ## The concept
 
@@ -26,6 +27,10 @@ standard to "Preview - Features from the Latest C++ Working Draft".
 
 ## Exercise 11.1: `is_constant_evaluated()` + `consteval` call
 
+`square()` should call the `consteval` `checked_square()` at compile time and
+multiply directly at runtime. With the current `if`, the compiler won't accept
+the `consteval` call.
+
 **What you see:**
 
 ```
@@ -33,7 +38,8 @@ error: call to consteval function 'l11::checked_square' is not a constant expres
 note: function parameter 'x' with unknown value cannot be used in a constant expression
 ```
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr int square(int x)
@@ -45,12 +51,18 @@ constexpr int square(int x)
 }
 ```
 
+</details>
+
 ## Exercise 11.2: which path, C++23 style
+
+Write `where()` once more, as in lesson 9, this time with C++23's `if
+consteval`.
 
 **What you see:** red `TODO` lines, e.g.
 `constexpr auto w = where() = "?", expected "compile time"`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr const char* where()
@@ -62,6 +74,8 @@ constexpr const char* where()
     }
 }
 ```
+
+</details>
 
 ## Takeaways
 

@@ -1,7 +1,8 @@
 # Lesson 8 [C++20]: `constinit`
 
 > Try the exercises in `lessons/L08_Cpp20_Constinit.h` first.
-> This page explains the concept, then gives the solutions.
+> This page explains the concept, then gives the solutions, hidden until you
+> click **Solution**.
 
 ## The concept
 
@@ -27,6 +28,9 @@ an `extern` variable declared in a header: `extern const int x;` plus
 
 ## Exercise 8.1: a constant that must change
 
+`visits` must hold 0 before the program starts and then count up while it
+runs. Its current declaration doesn't allow it to change.
+
 **What you see:**
 
 ```
@@ -37,13 +41,20 @@ error: cannot assign to variable 'visits' with const-qualified type 'const int'
 
 **Why:** `constexpr` implies `const`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constinit int visits = 0;
 ```
 
+</details>
+
 ## Exercise 8.2: an initialiser that isn't constant
+
+`limit` is `constinit`, so its initial value must be computed at compile time.
+The function that computes it could run at compile time but isn't allowed to:
+fix the function.
 
 **What you see:**
 
@@ -56,7 +67,8 @@ note: non-constexpr function 'default_limit' cannot be used in a constant expres
 **Why:** `constinit` demands a compile-time initialiser, and `default_limit()`
 can't run at compile time.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr int default_limit() { return 10 * 10; }
@@ -65,6 +77,8 @@ constexpr int default_limit() { return 10 * 10; }
 Without `constinit`, `int limit = default_limit();` would compile silently and
 run at startup. `constinit` turns that hidden runtime initialisation into an
 error you can see.
+
+</details>
 
 ## Takeaways
 

@@ -1,7 +1,8 @@
 # Lesson 6 [C++17]: `constexpr` lambdas, `std::array`, `std::string_view`
 
 > Try the exercises in `lessons/L06_Cpp17_ConstexprLambdas.h` first.
-> This page explains the concept, then gives the solutions.
+> This page explains the concept, then gives the solutions, hidden until you
+> click **Solution**.
 
 ## The concept
 
@@ -26,6 +27,9 @@ processed at compile time too.
 
 ## Exercise 6.1: a lambda calling an ordinary function
 
+The lambda `triple` is used in a `static_assert`. A lambda can only run at
+compile time if everything it calls can too.
+
 **What you see:**
 
 ```
@@ -38,17 +42,24 @@ note: in call to 'triple.operator()(5)'
 isn't. A lambda is just an object with an `operator()`: the same rules as for
 functions apply.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr int times_three(int x) { return 3 * x; }
 ```
 
+</details>
+
 ## Exercise 6.2: filling a table in a lambda
+
+Fill a `std::array` with the squares 0, 1, 4, 9, 16 inside an immediately
+invoked lambda, so that the compiler builds the table.
 
 **What you see:** red `TODO` lines, e.g. `kSquares[3] = 0, expected 9`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr std::array<int, 5> kSquares = [] {
@@ -59,11 +70,17 @@ constexpr std::array<int, 5> kSquares = [] {
 }();
 ```
 
+</details>
+
 ## Exercise 6.3: text at compile time
+
+Count the vowels in a `std::string_view` inside a `constexpr` function. The
+tests use two words, one of them without any vowels.
 
 **What you see:** red `TODO` lines, e.g. `count_vowels("education") = 0, expected 5`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr std::size_t count_vowels(std::string_view text)
@@ -75,6 +92,8 @@ constexpr std::size_t count_vowels(std::string_view text)
     return count;
 }
 ```
+
+</details>
 
 ## Takeaways
 

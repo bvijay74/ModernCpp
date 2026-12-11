@@ -1,7 +1,8 @@
 # Lesson 4 [C++11]: `noexcept` moves, `std::vector` growth and `emplace_back`
 
 > Try the exercises in `lessons/L04_Cpp11_NoexceptAndVector.h` first.
-> This page explains the concept, then gives the solutions.
+> This page explains the concept, then gives the solutions, hidden until you
+> click **Solution**.
 
 ## The concept
 
@@ -34,12 +35,23 @@ shows how).
 
 `reserve(n)` avoids growth altogether when you know the size.
 
+What they return: `push_back` returns nothing (`void`). `emplace_back` returns
+a reference to the new element since C++17 (`void` before), so you can write
+`auto& n = v.emplace_back("C");`. `reserve(n)` changes the **capacity** (room
+for `n` elements, `capacity()`), not the **size** (`size()`, the number of
+elements); it never shrinks the vector.
+
 ## Exercise 4.1: a move constructor without `noexcept`
+
+A `std::vector<Note>` grows several times while elements are added. `Note` has
+a hand-written move constructor, but the vector copies the elements instead of
+moving them.
 
 **What you see:** a red `TODO` line `copies while the vector grew = 7, expected 0`
 (with libstdc++; the number depends on how the library grows the vector).
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 Note(Note&& other) noexcept : sound_(std::move(other.sound_)) {}
@@ -47,17 +59,25 @@ Note(Note&& other) noexcept : sound_(std::move(other.sound_)) {}
 
 Or simply `Note(Note&&) noexcept = default;`.
 
+</details>
+
 ## Exercise 4.2: building elements in place
+
+Three `push_back` calls each build a temporary `Tracked` and then move it into
+the vector. Build the elements directly inside the vector instead.
 
 **What you see:** red `TODO` lines, e.g. `moves while filling = 3, expected 0`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 v.emplace_back("do");
 v.emplace_back("re");
 v.emplace_back("mi");
 ```
+
+</details>
 
 ## Takeaways
 

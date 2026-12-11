@@ -1,7 +1,8 @@
 # Lesson 8 [C++20]: constraining forwarding constructors, pack init-capture
 
 > Try the exercises in `lessons/L08_Cpp20_ConstrainedForwarding.h` first.
-> This page explains the concept, then gives the solutions.
+> This page explains the concept, then gives the solutions, hidden until you
+> click **Solution**.
 
 ## The concept
 
@@ -47,6 +48,9 @@ auto later(Args&&... args)
 
 ## Exercise 8.1: the hijacked copy
 
+`Wrapper` has a forwarding constructor template. Copying a non-const `Wrapper`
+picks that template instead of the copy constructor, and the build fails.
+
 **What you see:**
 
 ```
@@ -57,7 +61,8 @@ note: in instantiation of function template specialization
 
 The note shows `T = Wrapper&`: the template was chosen for the copy.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 template <typename T>
@@ -70,15 +75,23 @@ explicit Wrapper(T&& x) : item_(std::forward<T>(x))
 Now the template is not viable for a `Wrapper` argument, and the copy
 constructor is used.
 
+</details>
+
 ## Exercise 8.2: moving a pack into a lambda
+
+`later()` packs its arguments into a lambda to be called later. The capture
+copies every argument: move them in instead.
 
 **What you see:** a red `TODO` line `copies while packing the lambda = 2, expected 0`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 return [... args = std::forward<Args>(args)] { return join(args...); };
 ```
+
+</details>
 
 ## Takeaways
 

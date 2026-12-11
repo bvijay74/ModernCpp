@@ -1,7 +1,8 @@
 # Lesson 5 [C++11]: forwarding references and `std::forward`
 
 > Try the exercises in `lessons/L05_Cpp11_PerfectForwarding.h` first.
-> This page explains the concept, then gives the solutions.
+> This page explains the concept, then gives the solutions, hidden until you
+> click **Solution**.
 
 ## The concept
 
@@ -32,6 +33,9 @@ reference.
 
 ## Exercise 5.1: `std::forward` without the type
 
+`put_first()` forwards its argument into a vector, but the `std::forward` call
+doesn't compile: `std::forward` has to be told what to restore.
+
 **What you see:**
 
 ```
@@ -42,17 +46,24 @@ note: candidate template ignored: couldn't infer template argument '_Tp'
 **Why:** `std::forward` deliberately doesn't deduce its type: the information
 it needs is in `T`, not in the argument (which is always an lvalue).
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 store.insert(store.begin(), std::forward<T>(item));
 ```
 
+</details>
+
 ## Exercise 5.2: forwarding into `push_back`
+
+`add()` takes a forwarding reference and stores the item. It should copy
+lvalues and move rvalues, but it copies both.
 
 **What you see:** a red `TODO` line `copies for add(store, Tracked("chorus")) = 1, expected 0`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 store.push_back(std::forward<T>(item));
@@ -61,6 +72,8 @@ store.push_back(std::forward<T>(item));
 Using `std::move(item)` instead would also give 0 copies for the rvalue, but
 it would **move from the caller's `verse`** for the lvalue call. That's a nasty
 bug, and the "verse.name() is unchanged" check catches it.
+
+</details>
 
 ## Takeaways
 

@@ -1,7 +1,8 @@
 # Lesson 5 [C++17]: `if constexpr`
 
 > Try the exercises in `lessons/L05_Cpp17_IfConstexpr.h` first.
-> This page explains the concept, then gives the solutions.
+> This page explains the concept, then gives the solutions, hidden until you
+> click **Solution**.
 
 ## The concept
 
@@ -26,6 +27,10 @@ branches are still checked.
 
 ## Exercise 5.1: an ordinary `if` on a type
 
+`value_of()` should follow a pointer, and return a plain value as it is. With
+an ordinary `if`, both branches are compiled for every type, and one of them
+can't compile for `int`.
+
 **What you see** (for `value_of(n)` with an `int`):
 
 ```
@@ -37,7 +42,8 @@ error: cannot initialize return object of type 'int' with an rvalue of type 'int
 contains `return v;` (an `int*` returned as `int`). Both branches are compiled
 for both types, even though the condition picks the right one at runtime.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 template <typename T>
@@ -50,11 +56,18 @@ int value_of(T v)
 }
 ```
 
+</details>
+
 ## Exercise 5.2: choosing by type
+
+`kind_of<T>()` should name the category of `T`: integer, floating point or
+other. Choose the result with `if constexpr` and the type traits named in the
+code.
 
 **What you see:** red `TODO` lines, e.g. `kind_of<int>() = "?", expected "integer"`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 template <typename T>
@@ -68,6 +81,8 @@ constexpr const char* kind_of()
         return "other";
 }
 ```
+
+</details>
 
 ## Takeaways
 

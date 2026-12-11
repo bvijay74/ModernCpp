@@ -1,7 +1,8 @@
 # Lesson 1 [C++11]: lvalues, rvalues and rvalue references
 
 > Try the exercises in `lessons/L01_Cpp11_RvalueReferences.h` first.
-> This page explains the concept, then gives the solutions.
+> This page explains the concept, then gives the solutions, hidden until you
+> click **Solution**.
 
 ## The concept
 
@@ -33,6 +34,9 @@ prvalues bind to `T&&`.)
 
 ## Exercise 1.1: a non-const reference to a temporary
 
+`r` should refer to the temporary value 10 and then change it. The reference
+type used can't bind to a temporary. Keep the initialiser.
+
 **What you see:**
 
 ```
@@ -41,7 +45,8 @@ error: non-const lvalue reference to type 'int' cannot bind to a temporary of ty
 
 **Why:** `10` is an rvalue. A plain `int&` only binds to lvalues.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 int&& r = 10;
@@ -49,7 +54,12 @@ int&& r = 10;
 
 (`const int& r = 10;` would compile too, but then `r += 5` wouldn't.)
 
+</details>
+
 ## Exercise 1.2: an rvalue reference to a named variable
+
+`rx` should be another name for the variable `x`, so that changing `rx`
+changes `x`. The reference type used can't bind to a named variable.
 
 **What you see:**
 
@@ -57,18 +67,28 @@ int&& r = 10;
 error: rvalue reference to type 'int' cannot bind to lvalue of type 'int'
 ```
 
-**Solution:** `x` is an lvalue, so use an lvalue reference.
+<details>
+<summary><b>Solution</b></summary>
+
+`x` is an lvalue, so use an lvalue reference.
 
 ```cpp
 int& rx = x;
 ```
 
+</details>
+
 ## Exercise 1.3: overloading on `const&` and `&&`
+
+`kind()` should report whether its argument is an lvalue or an rvalue. There
+is only one overload, which accepts both, so everything is reported as
+"lvalue".
 
 **What you see:** red `TODO` lines, e.g.
 `kind(std::string("temp")) = "lvalue", expected "rvalue"`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 std::string kind(std::string&&) { return "rvalue"; }
@@ -78,6 +98,8 @@ Overload resolution prefers `&&` for rvalues and `const&` for lvalues.
 
 `kind(std::move(name))` picks the `&&` overload: `std::move` is just a cast
 to an rvalue reference (lesson 3). Nothing is moved by it.
+
+</details>
 
 ## Takeaways
 

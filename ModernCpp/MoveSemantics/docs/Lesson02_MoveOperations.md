@@ -1,7 +1,8 @@
 # Lesson 2 [C++11]: the move constructor and move assignment
 
 > Try the exercises in `lessons/L02_Cpp11_MoveOperations.h` first.
-> This page explains the concept, then gives the solutions.
+> This page explains the concept, then gives the solutions, hidden until you
+> click **Solution**.
 
 ## The concept
 
@@ -33,9 +34,14 @@ any of them, even an empty destructor, and "moves" silently become copies.
 
 ## Exercise 2.1: the move constructor
 
+`Buffer`'s move constructor allocates new memory and copies, just like the
+copy constructor. Make it take over the other buffer's memory and leave the
+source empty.
+
 **What you see:** red `TODO` lines, e.g. `new allocations while moving = 1, expected 0`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 Buffer(Buffer&& other) noexcept : data_(other.data_), size_(other.size_)
@@ -49,11 +55,17 @@ The destructor checks `if (data_)`, so the empty source is destroyed safely.
 `noexcept` matters for `std::vector`, see lesson 4. (C++14's `std::exchange`
 makes this shorter, see lesson 6.)
 
+</details>
+
 ## Exercise 2.2: move assignment
+
+The move assignment operator copies too. Make it free the current memory, take
+over the other buffer's, and survive `c = std::move(c)`.
 
 **What you see:** red `TODO` lines, e.g. `buffers alive (c's old one freed) = 2, expected 1`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 Buffer& operator=(Buffer&& other) noexcept
@@ -81,7 +93,12 @@ assignment operators, though: left next to `operator=(const Buffer&)`, every
 lvalue assignment (`c = other`) is ambiguous between the two and the lesson
 stops compiling.
 
+</details>
+
 ## Exercise 2.3: the rule of zero
+
+Moving a `Player` copies its `badge` member instead of moving it. The class
+has an empty destructor that it doesn't need.
 
 **What you see:** red `TODO` lines, e.g. `copies when moving a Player = 1, expected 0`.
 
@@ -89,9 +106,14 @@ stops compiling.
 constructor. `std::move(p)` then matches the copy constructor, which copies
 `badge`.
 
-**Solution:** delete the destructor. Player doesn't manage any resource itself.
+<details>
+<summary><b>Solution</b></summary>
+
+Delete the destructor. Player doesn't manage any resource itself.
 (Or, if a destructor is really needed, add `Player(Player&&) = default;` and the
 rest of the five.)
+
+</details>
 
 ## Takeaways
 

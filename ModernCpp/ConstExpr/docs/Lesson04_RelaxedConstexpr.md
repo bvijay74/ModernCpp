@@ -1,7 +1,8 @@
 # Lesson 4 [C++14]: relaxed `constexpr` functions
 
 > Try the exercises in `lessons/L04_Cpp14_RelaxedConstexpr.h` first.
-> This page explains the concept, then gives the solutions.
+> This page explains the concept, then gives the solutions, hidden until you
+> click **Solution**.
 
 ## The concept
 
@@ -31,6 +32,10 @@ static_assert(sum_to(100) == 5050, "");
 
 ## Exercise 4.1: a member function that changes the object
 
+`count_even()` creates a `Counter` and calls `add()` on it while the compiler
+evaluates a `static_assert`. C++14 allows changing objects at compile time,
+but something in `Counter` is still missing.
+
 **What you see:**
 
 ```
@@ -43,7 +48,8 @@ note: in call to 'count_even(10)'
 and calls `add()` on it. Changing that object is fine in C++14, but `add()`
 must be `constexpr`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr void add() { ++count_; }
@@ -53,11 +59,17 @@ Note there is no `const`: `add()` changes the object. In C++11 this was
 impossible, because `constexpr` member functions were implicitly `const` and a
 `void` function had no `return` to make it useful.
 
+</details>
+
 ## Exercise 4.2: a `for` loop
+
+Add up the numbers 1 to n with a `for` loop and a local variable: code that a
+C++11 `constexpr` function couldn't contain.
 
 **What you see:** red `TODO` lines, e.g. `sum_to(100) = 100, expected 5050`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr int sum_to(int n)
@@ -69,11 +81,17 @@ constexpr int sum_to(int n)
 }
 ```
 
+</details>
+
 ## Exercise 4.3: a `while` loop
+
+Count the decimal digits of `n` with a `while` loop. Remember that 0 has one
+digit.
 
 **What you see:** red `TODO` lines, e.g. `count_digits(12345) = 12345, expected 5`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr int count_digits(int n)
@@ -89,6 +107,8 @@ constexpr int count_digits(int n)
 
 Changing the parameter `n` is fine: it is a local copy, created during the
 evaluation.
+
+</details>
 
 ## Takeaways
 

@@ -1,7 +1,8 @@
 # Lesson 3 [C++11]: `constexpr` constructors and literal types
 
 > Try the exercises in `lessons/L03_Cpp11_LiteralTypes.h` first.
-> This page explains the concept, then gives the solutions.
+> This page explains the concept, then gives the solutions, hidden until you
+> click **Solution**.
 
 ## The concept
 
@@ -37,6 +38,9 @@ C++11 details:
 
 ## Exercise 3.1: a constructor that isn't `constexpr`
 
+`kScreen` is a `constexpr` object of the class `Size`, but a `Size` can't be
+created at compile time yet. Fix the class, not the variable.
+
 **What you see** (four times, one for each use of `Size`):
 
 ```
@@ -52,13 +56,19 @@ with this fix.
 **Why:** without a `constexpr` constructor the compiler can't create a `Size`
 while compiling, so `Size` isn't a literal type.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr Size(int width, int height) : width_(width), height_(height) {}
 ```
 
+</details>
+
 ## Exercise 3.2: a member function that isn't `constexpr`
+
+Now that the object is `constexpr`, a `static_assert` calls its `perimeter()`
+member function. Make that member function usable at compile time.
 
 **What you see:**
 
@@ -70,17 +80,26 @@ note: non-constexpr function 'perimeter' cannot be used in a constant expression
 **Why:** the object is `constexpr`, but each member function you call at
 compile time must be `constexpr` too.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr int perimeter() const { return 2 * (width_ + height_); }
 ```
 
+</details>
+
 ## Exercise 3.3: returning a new object
+
+`scaled()` should return a new `Size` with both sides multiplied by `factor`.
+It must stay a single `return` statement for C++11.
 
 **What you see:** red `TODO` lines, e.g. `kBigTile.width() = 3, expected 6`.
 
-**Solution:** construct and return a new `Size`. One `return` statement keeps
+<details>
+<summary><b>Solution</b></summary>
+
+Construct and return a new `Size`. One `return` statement keeps
 it valid C++11.
 
 ```cpp
@@ -89,6 +108,8 @@ constexpr Size scaled(int factor) const
     return Size(width_ * factor, height_ * factor);
 }
 ```
+
+</details>
 
 ## Takeaways
 

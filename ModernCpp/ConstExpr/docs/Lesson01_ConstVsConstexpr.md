@@ -1,7 +1,8 @@
 # Lesson 1 [C++11]: `const` vs `constexpr`
 
 > Try the exercises in `lessons/L01_Cpp11_ConstVsConstexpr.h` first.
-> This page explains the concept, then gives the solutions.
+> This page explains the concept, then gives the solutions, hidden until you
+> click **Solution**.
 
 ## The concept
 
@@ -44,6 +45,10 @@ and `const` when it is only known at runtime but must not change afterwards.
 
 ## Exercise 1.1: a `const float` in `static_assert`
 
+The program declares `pi` as `constexpr` and `g` as `const`, and checks both
+with `static_assert`. Only one of the two checks compiles. Make `g` usable at
+compile time without touching the `static_assert`.
+
 **What you see** (Clang / clang-cl):
 
 ```
@@ -55,13 +60,20 @@ note: read of non-constexpr variable 'g' is not allowed in a constant expression
 and the C++98 rule only makes `const` *integers* usable at compile time.
 `pi` works because it is `constexpr`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr float g = 9.81f;
 ```
 
+</details>
+
 ## Exercise 1.2: a runtime value in a `constexpr` variable
+
+`x` takes its value from `read_number()`, which is only known when the program
+runs. The declaration promises more than that value can deliver: change the
+declaration, not the function.
 
 **What you see:**
 
@@ -75,13 +87,20 @@ has a result when the program runs. The fix is not to make the function
 `constexpr`: its value genuinely comes from the running program. The variable
 must use the weaker promise.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 const int x = read_number();
 ```
 
+</details>
+
 ## Exercise 1.3: an array size must be a compile-time constant
+
+A `std::array` needs its size while compiling. `size` holds the right value
+(5), but the compiler isn't allowed to use it. Fix the declaration and keep
+the value.
 
 **What you see:**
 
@@ -94,7 +113,8 @@ note: read of non-const variable 'size' is not allowed in a constant expression
 can be changed later (`size = 7;`), so the compiler can't treat its value as
 fixed - even though it starts out as 5.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr int size = 5;
@@ -106,7 +126,12 @@ the declaration. With `const`, if someone later writes
 `const int size = read_number();`, the error appears at the distant use of
 `size` (the array), not at the line that caused it.
 
+</details>
+
 ## Exercise 1.4: computing a `constexpr` from other `constexpr` values
+
+`area` must be computed by the compiler from `width` and `height`, and is then
+used as an array size. Replace the placeholder `0` with the right expression.
 
 **What you see:** a red `TODO  area = 0, expected 12` when you run the
 program.
@@ -115,11 +140,14 @@ program.
 values, and the result is again a compile-time constant. That is why `area`
 can size the `cells` array.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr int area = width * height;
 ```
+
+</details>
 
 ## Takeaways
 

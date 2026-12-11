@@ -1,7 +1,8 @@
 # Lesson 9 [C++20]: `std::is_constant_evaluated()`
 
 > Try the exercises in `lessons/L09_Cpp20_IsConstantEvaluated.h` first.
-> This page explains the concept, then gives the solutions.
+> This page explains the concept, then gives the solutions, hidden until you
+> click **Solution**.
 
 ## The concept
 
@@ -31,10 +32,15 @@ warn about it. Use a plain `if`, or `if consteval` in C++23 (lesson 11).
 
 ## Exercise 9.1: which path?
 
+`where()` should report whether the compiler or the running program is
+executing it. The test calls it once to initialise a `constexpr` variable and
+once for an ordinary one.
+
 **What you see:** red `TODO` lines, e.g.
 `constexpr auto w = where() = "?", expected "compile time"`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr const char* where()
@@ -43,7 +49,13 @@ constexpr const char* where()
 }
 ```
 
+</details>
+
 ## Exercise 9.2: runtime-only side effects
+
+`add()` must keep working in a `static_assert`, and also count its runtime
+calls in a global variable. A global can't be changed at compile time, so the
+counting may only happen at runtime.
 
 **What you see:** red `TODO` lines, e.g.
 `runtime_calls after 2 runtime calls = 0, expected 2`.
@@ -52,7 +64,8 @@ constexpr const char* where()
 allowed during constant evaluation. The `static_assert(add(2, 3) == 5)` would
 stop compiling.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr int add(int a, int b)
@@ -65,6 +78,8 @@ constexpr int add(int a, int b)
 
 The compiler only evaluates the branch that runs, so the `++` is never
 attempted at compile time.
+
+</details>
 
 ## Takeaways
 

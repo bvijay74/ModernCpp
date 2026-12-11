@@ -1,7 +1,8 @@
 # Lesson 12 [C++23]: `static constexpr` locals and `constexpr std::unique_ptr`
 
 > Try the exercises in `lessons/L12_Cpp23_RelaxedRules.h` first.
-> This page explains the concept, then gives the solutions.
+> This page explains the concept, then gives the solutions, hidden until you
+> click **Solution**.
 
 ## The concept
 
@@ -25,9 +26,13 @@ use the latest toolset with the Preview standard and let the lesson tell you.
 
 ## Exercise 12.1: a table inside the function
 
+Return the number of days in a month from a lookup table that lives inside the
+function. C++23 allows `static constexpr` variables in `constexpr` functions.
+
 **What you see:** red `TODO` lines, e.g. `days_in_month(2) = 0, expected 28`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 constexpr int days_in_month(int m)
@@ -41,11 +46,17 @@ Before C++23 the `static` line is an error (GCC: `'kDays' defined 'static' in
 'constexpr' function only available with '-std=c++2b'`). Clang accepts it with a
 warning, as an extension.
 
+</details>
+
 ## Exercise 12.2: `std::unique_ptr` at compile time
+
+`box` holds 41 in a `std::unique_ptr` that is created at compile time. Add 1
+to the value it owns.
 
 **What you see:** a red `TODO` line `boxed_answer() = 41, expected 42`.
 
-**Solution:**
+<details>
+<summary><b>Solution</b></summary>
 
 ```cpp
 *box += 1;
@@ -54,6 +65,8 @@ warning, as an extension.
 `make_unique` allocates, and the `unique_ptr` destructor frees the memory when
 `boxed_answer()` returns. That follows the transient-allocation rule from
 lesson 10.
+
+</details>
 
 ## Takeaways
 
