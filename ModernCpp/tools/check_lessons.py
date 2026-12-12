@@ -71,7 +71,11 @@ def make_state(src, dst, spec, state):
 
 
 def build_and_run(state_dir, main, lesson, compiler, std):
-    """Build one lesson in a private copy; return (built, errors, stderr, stdout)."""
+    """Build one lesson in a private copy and run it.
+
+    Returns (built, errors, stderr, stdout, run_error). run_error is None when
+    the program exited with status 0, else a description of the crash or hang.
+    """
     work = tempfile.mkdtemp(prefix="lesson_")
     try:
         job = os.path.join(work, "p")
@@ -87,9 +91,16 @@ def build_and_run(state_dir, main, lesson, compiler, std):
                                 capture_output=True, text=True)
         errors = len(re.findall(r"\berror\b:", result.stderr))
         if result.returncode != 0:
-            return False, errors, result.stderr, ""
-        run = subprocess.run([exe], capture_output=True, text=True, timeout=60)
-        return True, errors, result.stderr, ANSI.sub("", run.stdout)
+            return False, errors, result.stderr, "", None
+        try:
+            run = subprocess.run([exe], capture_output=True, text=True, timeout=60)
+        except subprocess.TimeoutExpired as e:
+            out = e.stdout.decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
+            return True, errors, result.stderr, ANSI.sub("", out), "timed out after 60 s"
+        run_error = None
+        if run.returncode != 0:   # main() always returns 0: anything else is a crash
+            run_error = "exited with status %d\n%s" % (run.returncode, run.stderr[-1500:])
+        return True, errors, result.stderr, ANSI.sub("", run.stdout), run_error
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
@@ -99,7 +110,9 @@ def check_job(states, main, n, lesson, compiler, std):
     tag = "L%-2d %-8s C++%s" % (n, compiler, std)   # compiler may include flags
     problems, cells = [], []
 
-    built, errors, err, out = build_and_run(states["start"], main, n, compiler, std)
+    built, errors, err, out, run_error = build_and_run(states["start"], main, n, compiler, std)
+    if run_error:
+        problems.append("%s start: program %s" % (tag, run_error))
     if built and "Not available" in out and "Exercise" not in out:
         return tag + "  not available with this compiler", problems, ""
     # A lesson may guard its fix exercises with a feature-test macro. Where the
@@ -114,10 +127,14 @@ def check_job(states, main, n, lesson, compiler, std):
     start_errors = err
 
     for state in ("fixed", "solved"):
-        built, _, err, out = build_and_run(states[state], main, n, compiler, std)
+        built, _, err, out, run_error = build_and_run(states[state], main, n, compiler, std)
         if not built:
             problems.append("%s %s: build failed:\n%s" % (tag, state, err[:1500]))
             cells.append(state + " BUILD FAILED")
+            continue
+        if run_error:
+            problems.append("%s %s: program %s\n%s" % (tag, state, run_error, out[-1500:]))
+            cells.append(state + " CRASHED")
             continue
         warnings = [line for line in err.splitlines() if "warning:" in line]
         if warnings:
@@ -180,11 +197,27 @@ def main():
         if not args.lessons:
             top = max(s for s in args.std)
             for c in compilers:
-                built, _, err, out = build_and_run(states["solved"], main_file, 0, c, top)
-                m = re.search(r"\d+ of \d+ lessons complete", out)
+                tag = "LESSON 0 %s C++%s" % (c, top)
+                built, _, err, out, run_error = build_and_run(states["solved"], main_file, 0, c, top)
+                m = re.search(r"(\d+) of (\d+) lessons complete", out)
                 print("LESSON 0, solved, %s C++%s: %s" % (c, top, m.group(0) if m else "FAILED"))
-                if not m:
-                    problems.append("LESSON 0 %s C++%s:\n%s" % (c, top, (err or out)[-1500:]))
+                if not built:
+                    problems.append("%s: build failed:\n%s" % (tag, err[-1500:]))
+                    continue
+                warnings = [line for line in err.splitlines() if "warning:" in line]
+                if warnings:
+                    problems.append("%s: warnings:\n  %s" % (tag, "\n  ".join(warnings[:5])))
+                if run_error:
+                    problems.append("%s: program %s\n%s" % (tag, run_error, out[-1500:]))
+                elif not m:
+                    problems.append("%s: no summary line:\n%s" % (tag, out[-1500:]))
+                else:
+                    # whole lessons this compiler can't do are not counted as complete
+                    skipped = out.count("Not available with this compiler:")
+                    complete, total = int(m.group(1)), int(m.group(2))
+                    if complete + skipped != total:
+                        problems.append("%s: %d of %d lessons complete (%d not available)\n%s"
+                                        % (tag, complete, total, skipped, out[-1500:]))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
