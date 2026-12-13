@@ -15,6 +15,7 @@ colour when you got it right.
 | [SmartPointers](ModernCpp/SmartPointers/README.md) | `unique_ptr`, custom deleters, `shared_ptr`, `weak_ptr`, shared arrays, `out_ptr` | 6 + capstone (homing missile, loot, sample cache) | C++11 – C++23 |
 | [Lambdas](ModernCpp/Lambdas/README.md) | captures, `std::function`, generic and template lambdas, `[*this]`, recursive lambdas | 6 + capstone (integration, scoreboard, playlist) | C++11 – C++23 |
 | [Containers](ModernCpp/Containers/README.md) | `std::array`, unordered containers, map insertion, `contains`/`erase_if`, `mdspan` | 4 + capstone (inventory, leaderboard, sparse vectors) | C++11 – C++23 |
+| [TypeDeduction](ModernCpp/TypeDeduction/README.md) | `auto`, `decltype`, `decltype(auto)`, structured bindings, CTAD, constrained `auto` | 6 + capstone (league points, highest note, generic average) | C++11 – C++20 |
 
 Each project's README lists its lessons, links each lesson's concept-and-solutions
 document in `docs/`, and summarises how the feature evolved from standard to
@@ -144,5 +145,6 @@ ModernCpp/
   SmartPointers/            smart pointers tutorial
   Lambdas/                  lambdas tutorial
   Containers/               containers tutorial
+  TypeDeduction/            type deduction tutorial
   tools/                    lesson test script and its specs
 ```
