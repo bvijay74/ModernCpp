@@ -92,7 +92,8 @@ panel, then use its **Build** and **Launch** buttons. Prefer the presets over
 VS Code's default "build active file" task (Ctrl+Shift+B): that task passes no
 `-std=` flag, so clang++ builds at its default (gnu++17) and every C++20/C++23
 lesson prints "Not available". To use it anyway, add `-std=c++23` to its `args`
-in `.vscode/tasks.json`. Only `ConstExpr` ships a `.vscode/` folder.
+in `.vscode/tasks.json`. `.vscode/` folders hold personal settings and are
+not part of the repository.
 
 Without the presets, any C++ compiler works directly:
 

@@ -1,0 +1,32 @@
+# Build output and IDE files - never part of the tutorials.
+
+# Visual Studio
+.vs/
+x64/
+x86/
+Win32/
+Debug/
+Release/
+*.vcxproj.user
+*.exe
+*.pdb
+*.ilk
+*.obj
+
+# CMake build trees (the presets build into build/<preset>)
+build/
+out/
+CMakeUserPresets.json
+
+# VS Code: personal settings
+.vscode/
+
+# Python (tools/check_lessons.py)
+__pycache__/
+*.pyc
+
+# Local archives of old tutorial versions
+_archive*/
+
+# macOS
+.DS_Store

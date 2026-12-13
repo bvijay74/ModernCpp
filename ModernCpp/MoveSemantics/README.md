@@ -90,4 +90,3 @@ boilerplate.
   In VS Code, use the CMake side panel's Build and Launch buttons.
 - **C++23 lesson** needs a recent compiler: Clang 18+ or GCC 14+ with
   `-std=c++2b`; in Visual Studio, the "Preview - Latest Working Draft" standard.
-- Old files from the first version of this tutorial are in `_archive_v1/`.

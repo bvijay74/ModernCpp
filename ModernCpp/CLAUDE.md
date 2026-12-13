@@ -43,8 +43,6 @@ v145)** on Windows. He also uses VS Code + CMake, and will test on macOS.
   README.md            how it works, lesson table, how the feature evolved, compilers
   CMakeLists.txt, CMakePresets.json   CMake build (VS Code, macOS, Linux)
   <Project>.vcxproj(.filters)         lists every lesson header and doc
-  _archive_v1/         ConstExpr, MoveSemantics: the first version - keep, don't
-                       edit, not committed
 tools/check_lessons.py, tools/specs/<Project>.py   automated lesson tests
 ```
 
@@ -207,8 +205,10 @@ is the closest test so far.
 
 ## Working on the owner's files
 
-- **Never delete** lesson files or the owner's edits. Move superseded files to
-  `_archive_v1/` (or a new `_archive_vN/`).
+- **Never delete** lesson files or the owner's edits without asking. The owner
+  keeps backups of superseded versions outside the repository (the first
+  versions of ConstExpr and MoveSemantics were handled this way). A local
+  `_archive*/` folder, if one is used, is git-ignored.
 - Before overwriting a file, check whether the owner edited it since it was
   last generated, and keep his changes.
 - Preserve the project files' encoding: `.vcxproj` is UTF-8 without BOM,
@@ -222,7 +222,10 @@ is the closest test so far.
   - the README lesson table
   - the vcxproj and filters
   - `tools/specs/<Project>.py`
-- Keep `.vscode/` (launch.json, tasks.json) as the owner set it up.
+- Keep `.vscode/` (launch.json, tasks.json) as the owner set it up. It is
+  personal and git-ignored.
+- `.gitignore` (repository root) hides build output (`build/`, `x64/`, `.vs/`,
+  `*.exe`, ...), IDE settings and `__pycache__/`. Never commit those.
 - Adding a **project** touches, besides its own files (copy the structure of
   an existing project, new GUID):
   - `ModernCpp.slnx`

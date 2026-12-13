@@ -89,4 +89,3 @@ evaluation where it matters.
   In VS Code, use the CMake side panel's Build and Launch buttons.
 - **C++23 lessons** need a recent compiler: Clang 16+ or GCC 13+ with
   `-std=c++2b`; in Visual Studio, the "Preview - Latest Working Draft" standard.
-- Old files from the first version of this tutorial are in `_archive_v1/`.
