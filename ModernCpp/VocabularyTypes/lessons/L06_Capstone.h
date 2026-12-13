@@ -109,11 +109,11 @@ inline bool run(int lastLesson)
 
     tut::exercise("6.2", "Games: events");
     Player hero;
-    std::vector<Event> events = {Move{3}, Attack{30}, Heal{10}, Move{-1}, Heal{50}};
+    std::vector<Event> events = {Move{3}, Heal{10}, Attack{30}, Move{-1}, Heal{5}};
     for (const Event& e : events)
         apply(hero, e);
     bool ok = tut::check("hero.position", hero.position, 2);
-    ok = tut::check("hero.health (never above 100)", hero.health, 100) && ok;
+    ok = tut::check("hero.health (never above 100)", hero.health, 75) && ok;
     if (!ok)
         tut::hint("std::visit(overloaded{ [&](const Move& m) { player.position += m.dx; }, ... }, event);");
 

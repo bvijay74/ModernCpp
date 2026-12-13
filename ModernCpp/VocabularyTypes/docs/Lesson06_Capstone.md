@@ -44,7 +44,8 @@ player's health never goes above 100.
 **Your task:** Complete `apply()`: a `Move` changes the position by `dx`, an
 `Attack` subtracts `damage` from the health, and a `Heal` adds `amount`, capped
 at 100. The test applies five events and checks the position (2) and the
-health (100).
+health (75): the first heal is capped at 100, then the attack and the
+last heal bring it to 75.
 
 <details>
 <summary><b>Solution</b></summary>
