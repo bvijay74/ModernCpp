@@ -16,6 +16,7 @@ small lessons:
 | `SmartPointers/` | `unique_ptr`, deleters, `shared_ptr`, `weak_ptr`, shared arrays, `out_ptr` | 7 (lesson 7 = capstone) |
 | `Lambdas/` | captures, `std::function`, generic/template lambdas, `[*this]`, deducing `this` | 7 (lesson 7 = capstone) |
 | `Containers/` | `std::array`, unordered containers, map insertion, `contains`/`erase_if`, `mdspan` | 5 (lesson 5 = capstone) |
+| `VocabularyTypes/` | `optional`, `variant`, `string_view`, `any`, `span`, `expected` | 6 (lesson 6 = capstone) |
 
 The repository root (one level above this folder) holds the only README for
 the whole repository: the project list, build steps and test commands. Each

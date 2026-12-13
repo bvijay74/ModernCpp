@@ -15,6 +15,7 @@ colour when you got it right.
 | [SmartPointers](ModernCpp/SmartPointers/README.md) | `unique_ptr`, custom deleters, `shared_ptr`, `weak_ptr`, shared arrays, `out_ptr` | 6 + capstone (homing missile, loot, sample cache) | C++11 – C++23 |
 | [Lambdas](ModernCpp/Lambdas/README.md) | captures, `std::function`, generic and template lambdas, `[*this]`, recursive lambdas | 6 + capstone (integration, scoreboard, playlist) | C++11 – C++23 |
 | [Containers](ModernCpp/Containers/README.md) | `std::array`, unordered containers, map insertion, `contains`/`erase_if`, `mdspan` | 4 + capstone (inventory, leaderboard, sparse vectors) | C++11 – C++23 |
+| [VocabularyTypes](ModernCpp/VocabularyTypes/README.md) | `std::optional`, `std::variant`, `std::string_view`, `std::any`, `std::span`, `std::expected` | 5 + capstone (checkout with discounts, game events, chord notes) | C++17 – C++23 |
 
 Each project's README lists its lessons, links each lesson's concept-and-solutions
 document in `docs/`, and summarises how the feature evolved from standard to
@@ -111,6 +112,7 @@ Not tested yet. The section will be completed after a test on macOS.
 | ConstExpr 11–12, MoveSemantics 9, Lambdas 6 (C++23) | Clang 18+ or GCC 14+ (`-std=c++2b`), or Visual Studio with `/std:c++latest` |
 | SmartPointers 6 (`std::out_ptr`) | GCC 14+ (or Clang with GCC 14's library), or Visual Studio with `/std:c++latest`; not yet in libc++ (macOS) |
 | Containers 4 (`std::mdspan`) | libc++ 17+ (Clang, macOS), GCC 15+, or Visual Studio 2022 17.9+ with `/std:c++latest` |
+| VocabularyTypes 5 (`std::expected`) | GCC 13+, Clang with libc++ 17+ (macOS), or Visual Studio with `/std:c++latest`; not Clang 18 with GCC's library |
 
 A lesson your compiler can't build shows "Not available" instead of failing.
 
@@ -144,5 +146,6 @@ ModernCpp/
   SmartPointers/            smart pointers tutorial
   Lambdas/                  lambdas tutorial
   Containers/               containers tutorial
+  VocabularyTypes/          vocabulary types tutorial
   tools/                    lesson test script and its specs
 ```
