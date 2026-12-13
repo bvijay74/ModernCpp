@@ -6,6 +6,9 @@ For each lesson, compiler and C++ standard:
           error" exercises must FAIL to build; the others must build.
   fixed   only the compile errors fixed: must build without warnings and
           report exactly `todo` unfinished exercises (the red TODO lines).
+          Warnings listed in the spec's `fixed_warnings` are allowed here,
+          for exercises whose unsolved code is meant to make the compiler
+          warn.
   solved  everything completed: must build without warnings and print
           "Lesson N complete!".
 Finally LESSON 0 (all lessons) is built in the solved state.
@@ -137,6 +140,9 @@ def check_job(states, main, n, lesson, compiler, std):
             cells.append(state + " CRASHED")
             continue
         warnings = [line for line in err.splitlines() if "warning:" in line]
+        if state == "fixed":   # warnings the unsolved exercises are meant to cause
+            allowed = lesson.get("fixed_warnings", [])
+            warnings = [w for w in warnings if not any(a in w for a in allowed)]
         if warnings:
             problems.append("%s %s: warnings:\n  %s" % (tag, state, "\n  ".join(warnings[:5])))
         if "Not available" in out and "Exercise" not in out:

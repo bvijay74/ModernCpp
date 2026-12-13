@@ -18,6 +18,7 @@ small lessons:
 | `Containers/` | `std::array`, unordered containers, map insertion, `contains`/`erase_if`, `mdspan` | 5 (lesson 5 = capstone) |
 | `TypeDeduction/` | `auto`, `decltype`, return type deduction, structured bindings, CTAD, constrained `auto` | 7 (lesson 7 = capstone) |
 | `VocabularyTypes/` | `optional`, `variant`, `string_view`, `any`, `span`, `expected` | 6 (lesson 6 = capstone) |
+| `ClassDesign/` | `= default`/`= delete`, `override`/`final`, constructors, `enum class`, `<=>`, designated initialisers | 7 (lesson 7 = capstone) |
 
 The repository root (one level above this folder) holds the only README for
 the whole repository: the project list, build steps and test commands. Each
@@ -152,6 +153,10 @@ inline bool run(int lastLesson)
   to a "check it yourself" note there.
 - `-Wall` must stay clean in the fixed and solved states (e.g. avoid
   `x = std::move(x)`, which triggers `-Wself-move`; use a reference alias).
+  Exception: when the unsolved code is *meant* to make the compiler warn
+  (ClassDesign 2.2: a function that hides a virtual function instead of
+  overriding it), list the warning in the spec's `fixed_warnings`. It is then
+  allowed in the fixed state only; the solved state must still be clean.
 - The vcxproj `LanguageStandard` values are the owner's choice: stdcpp20, and
   stdcpp23 for Debug|x64. Don't change them.
 

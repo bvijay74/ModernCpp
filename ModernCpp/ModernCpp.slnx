@@ -10,4 +10,5 @@
   <Project Path="Containers/Containers.vcxproj" Id="c51e7a38-2f94-4b06-9d8e-6a3f1b2c7d85" />
   <Project Path="TypeDeduction/TypeDeduction.vcxproj" Id="6e1f9b24-8c3d-4a57-b2e0-4d9a7c1f5b38" />
   <Project Path="VocabularyTypes/VocabularyTypes.vcxproj" Id="a47d2e95-1b6c-4f38-9e02-7c5b3d8f1a26" />
+  <Project Path="ClassDesign/ClassDesign.vcxproj" Id="d3b8a6f1-5e27-4c94-8a1d-0f6e2c7b9d53" />
 </Solution>
