@@ -1,0 +1,216 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F8DC78B501A39B6BD0296644 /* Containers.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F8D46F53EADACE96A0BC3F1F /* Containers.cpp */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0FD607AF6B26620F689EEE02 /* L02_Cpp17_MapInsertion.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L02_Cpp17_MapInsertion.h; sourceTree = "<group>"; };
+		1767112DD2DCFB5E7BFB234C /* Tutorial.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Tutorial.h; sourceTree = "<group>"; };
+		181D5E1C53C25400C6721067 /* L03_Cpp20_ContainsErase.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L03_Cpp20_ContainsErase.h; sourceTree = "<group>"; };
+		2E8069ACB5524A974980E605 /* Lesson02_MapInsertion.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson02_MapInsertion.md; sourceTree = "<group>"; };
+		36D5EF7733B3F5F5D8A10250 /* L04_Cpp23_Mdspan.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L04_Cpp23_Mdspan.h; sourceTree = "<group>"; };
+		3A33AC6DE9CF1C9639AA72A4 /* Lesson04_Mdspan.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson04_Mdspan.md; sourceTree = "<group>"; };
+		41FFEC391DE58BDF9725FE91 /* L01_Cpp11_ArrayUnorderedMap.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L01_Cpp11_ArrayUnorderedMap.h; sourceTree = "<group>"; };
+		4EE404F1B6E1E32BA0ABF3A0 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		5E425D405B5548ADF0D20BF9 /* Lesson05_Capstone.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson05_Capstone.md; sourceTree = "<group>"; };
+		69132632B1BC4B04955A545C /* CurrentLesson.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CurrentLesson.h; sourceTree = "<group>"; };
+		8744D3FAA9F84C05F32D791D /* CMakePresets.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = CMakePresets.json; sourceTree = "<group>"; };
+		99A26490FB35F163B786B5A9 /* Lesson01_ArrayUnorderedMap.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson01_ArrayUnorderedMap.md; sourceTree = "<group>"; };
+		9BEF8C377ADF8C223A9D54C0 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		B2AC8DCD301F29575D2CF91F /* Lesson03_ContainsErase.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson03_ContainsErase.md; sourceTree = "<group>"; };
+		EA875A32F8ED70FDF35868F4 /* L05_Capstone.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L05_Capstone.h; sourceTree = "<group>"; };
+		F8D46F53EADACE96A0BC3F1F /* Containers.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Containers.cpp; sourceTree = "<group>"; };
+		35A3A821E40E76E78F765938 /* Containers */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = Containers; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3F26D73F1EE2B7688E9A26AB = {
+			isa = PBXGroup;
+			children = (
+				F8D46F53EADACE96A0BC3F1F /* Containers.cpp */,
+				69132632B1BC4B04955A545C /* CurrentLesson.h */,
+				1767112DD2DCFB5E7BFB234C /* Tutorial.h */,
+				B0CFD3EFF0926ADF3EFFD514 /* lessons */,
+				4FA92299E6604C95A4A82599 /* docs */,
+				9BEF8C377ADF8C223A9D54C0 /* README.md */,
+				4EE404F1B6E1E32BA0ABF3A0 /* CMakeLists.txt */,
+				8744D3FAA9F84C05F32D791D /* CMakePresets.json */,
+				BE866DD5F5C62B276ECCBA47 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4FA92299E6604C95A4A82599 /* docs */ = {
+			isa = PBXGroup;
+			children = (
+				99A26490FB35F163B786B5A9 /* Lesson01_ArrayUnorderedMap.md */,
+				2E8069ACB5524A974980E605 /* Lesson02_MapInsertion.md */,
+				B2AC8DCD301F29575D2CF91F /* Lesson03_ContainsErase.md */,
+				3A33AC6DE9CF1C9639AA72A4 /* Lesson04_Mdspan.md */,
+				5E425D405B5548ADF0D20BF9 /* Lesson05_Capstone.md */,
+			);
+			path = docs;
+			sourceTree = "<group>";
+		};
+		B0CFD3EFF0926ADF3EFFD514 /* lessons */ = {
+			isa = PBXGroup;
+			children = (
+				41FFEC391DE58BDF9725FE91 /* L01_Cpp11_ArrayUnorderedMap.h */,
+				0FD607AF6B26620F689EEE02 /* L02_Cpp17_MapInsertion.h */,
+				181D5E1C53C25400C6721067 /* L03_Cpp20_ContainsErase.h */,
+				36D5EF7733B3F5F5D8A10250 /* L04_Cpp23_Mdspan.h */,
+				EA875A32F8ED70FDF35868F4 /* L05_Capstone.h */,
+			);
+			path = lessons;
+			sourceTree = "<group>";
+		};
+		BE866DD5F5C62B276ECCBA47 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				35A3A821E40E76E78F765938 /* Containers */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6CB9E36F508C76CCCC263AF9 /* Containers */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8B4C557DCC57D5A95FB246DF /* Build configuration list for PBXNativeTarget "Containers" */;
+			buildPhases = (
+				C2E515422C05DA93DFDF3148 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Containers;
+			productName = Containers;
+			productReference = 35A3A821E40E76E78F765938 /* Containers */;
+			productType = "com.apple.product-type.tool";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		22A9B27D59A5E6E5A57D2914 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2620;
+			};
+			buildConfigurationList = ED17A54F6C38F342D5E4AF6D /* Build configuration list for PBXProject "Containers" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 3F26D73F1EE2B7688E9A26AB;
+			productRefGroup = BE866DD5F5C62B276ECCBA47 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6CB9E36F508C76CCCC263AF9 /* Containers */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C2E515422C05DA93DFDF3148 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F8DC78B501A39B6BD0296644 /* Containers.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1CB6A66D0E73A5581A3BA16D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		2B577A41FCA7799ACCF841A5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++23";
+				CLANG_CXX_LIBRARY = "libc++";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				WARNING_CFLAGS = "-Wall";
+			};
+			name = Debug;
+		};
+		727C9865227F0DA59915DE2C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		AFD6663ECB4D5A5E260F3204 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_CXX_LIBRARY = "libc++";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				WARNING_CFLAGS = "-Wall";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8B4C557DCC57D5A95FB246DF /* Build configuration list for PBXNativeTarget "Containers" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				727C9865227F0DA59915DE2C /* Debug */,
+				1CB6A66D0E73A5581A3BA16D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		ED17A54F6C38F342D5E4AF6D /* Build configuration list for PBXProject "Containers" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2B577A41FCA7799ACCF841A5 /* Debug */,
+				AFD6663ECB4D5A5E260F3204 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 22A9B27D59A5E6E5A57D2914 /* Project object */;
+}

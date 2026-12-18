@@ -75,7 +75,7 @@ the compiler and the standard:
 | Preset | Where | Standard |
 |---|---|---|
 | `windows-clang-cpp14` … `windows-clang-cpp23` | Windows, clang-cl + Ninja | C++14 – C++23 |
-| `clang-cpp11` … `clang-cpp23` | Linux / WSL, clang++ + Ninja | C++11 – C++23 |
+| `clang-cpp11` … `clang-cpp23` | macOS, Linux, WSL: clang++ + Ninja | C++11 – C++23 |
 
 Command line (from a project folder, e.g. `ModernCpp/ConstExpr`):
 
@@ -105,15 +105,85 @@ clang++ -std=c++20 -Wall ConstExpr.cpp -o ConstExpr && ./ConstExpr
 
 ### macOS
 
-Not tested yet. The section will be completed after a test on macOS.
+Tested on macOS 15 (Apple silicon), 2026-12-18: all eight projects pass the
+lesson tests at C++11 – C++23 with Apple Clang 17 (Xcode 26.2) and with
+Homebrew's Clang 23.1, and build in Xcode (see below).
+
+1. Install a compiler. Either one works:
+   - **Apple Clang** (`/usr/bin/clang++`): comes with Xcode or the Command Line
+     Tools (`xcode-select --install`).
+   - **Homebrew Clang** (`brew install llvm`): newer. It is the only one of the
+     two with deducing `this` (Lambdas lesson 6, MoveSemantics lesson 9).
+2. Install CMake and Ninja. The presets use Ninja, and CMake stops with
+   "unable to find a build program corresponding to Ninja" without it:
+
+   ```
+   brew install cmake ninja
+   ```
+3. Build with a `clang-cpp*` preset, as in the commands above.
+
+The presets call `clang++`, which is Apple Clang unless Homebrew's LLVM comes
+first on your `PATH`. To use Homebrew Clang, add this to `~/.zshrc`, then
+delete the project's `build/` folder so CMake picks up the new compiler:
+
+```
+export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
+```
+
+Lessons that show "Not available" on macOS:
+
+| Lesson | Apple Clang 17 | Homebrew Clang 23 |
+|---|---|---|
+| Lambdas 6 (deducing `this`) | Not available | runs |
+| MoveSemantics 9 (`std::move_only_function`, deducing `this`) | Not available | runs; the `move_only_function` exercise shows "Not available" (libc++ doesn't have it yet) |
+
+**VS Code on macOS:** install the **CMake Tools**, **clangd** and **CodeLLDB**
+extensions. Open a project folder, pick a `clang-cpp*` preset (C++23 runs the
+most lessons), build with the CMake panel or F7, and debug with CodeLLDB.
+Program output uses ANSI colours, so run it in the integrated terminal rather
+than the Debug Console.
+
+### Xcode (macOS)
+
+`ModernCpp/ModernCpp.xcworkspace` is the Xcode counterpart of the Visual
+Studio solution: one Xcode project per tutorial (`<Project>/<Project>.xcodeproj`),
+each with a shared scheme of the same name.
+
+1. Open `ModernCpp/ModernCpp.xcworkspace` in Xcode (tested with Xcode 26.2).
+2. Choose a project's scheme in the toolbar (e.g. **ConstExpr**), with
+   **My Mac** as the destination.
+3. Edit `CurrentLesson.h`, then **Product > Run** (Cmd+R). Compile errors
+   appear in the Issue navigator (Cmd+5) and inline in the editor.
+
+| Configuration | Standard | Notes |
+|---|---|---|
+| Debug (used by Run) | C++23 | runs every lesson Apple Clang supports |
+| Release | C++20 | the C++23 lessons show "Not available" |
+
+To build at another standard, change **Build Settings > Apple Clang -
+Language - C++ > C++ Language Dialect** in the project. Both configurations
+use `-Wall`, libc++, and macOS 13 or later.
+
+Xcode always uses Apple Clang, so Lambdas lesson 6 and MoveSemantics lesson 9
+show "Not available" (see the table above). Xcode's console doesn't show colours: the lines start with
+codes such as `[32m`. For colours, run the program in Terminal: the built
+program is in **Product > Show Build Folder in Finder**, under
+`Products/Debug/`.
+
+The Xcode projects are generated from the project folders. After adding or
+renaming a lesson, regenerate them from the `ModernCpp` folder:
+
+```
+python3 tools/make_xcode.py
+```
 
 ### Compiler versions for the newest lessons
 
 | Lessons | Needs |
 |---|---|
 | C++20 lessons | Clang 16+, GCC 12+, or Visual Studio 2022+ |
-| ConstExpr 11–12, MoveSemantics 9, Lambdas 6 (C++23) | Clang 18+ or GCC 14+ (`-std=c++2b`), or Visual Studio with `/std:c++latest` |
-| SmartPointers 6 (`std::out_ptr`) | GCC 14+ (or Clang with GCC 14's library), or Visual Studio with `/std:c++latest`; not yet in libc++ (macOS) |
+| ConstExpr 11–12, MoveSemantics 9, Lambdas 6 (C++23) | Clang 18+ or GCC 14+ (`-std=c++2b`), or Visual Studio with `/std:c++latest`. On macOS, both need Homebrew Clang, and MoveSemantics 9's `std::move_only_function` exercise isn't available yet (libc++ lacks it) |
+| SmartPointers 6 (`std::out_ptr`) | GCC 14+ (or Clang with GCC 14's library), libc++ on macOS (Apple Clang 17 and Homebrew Clang 23 both have it), or Visual Studio with `/std:c++latest`; not libc++ 18 |
 | Containers 4 (`std::mdspan`) | libc++ 17+ (Clang, macOS), GCC 15+, or Visual Studio 2022 17.9+ with `/std:c++latest` |
 | VocabularyTypes 5 (`std::expected`) | GCC 13+, Clang with libc++ 17+ (macOS), or Visual Studio with `/std:c++latest`; not Clang 18 with GCC's library |
 
@@ -143,6 +213,7 @@ solutions, try the exercises first.
 README.md                   this file
 ModernCpp/
   ModernCpp.slnx            Visual Studio solution
+  ModernCpp.xcworkspace     Xcode workspace (macOS)
   CLAUDE.md                 conventions for reviewing and extending the tutorials with Claude
   ConstExpr/                constexpr tutorial        (each project: see its README)
   MoveSemantics/            move semantics tutorial
@@ -152,5 +223,5 @@ ModernCpp/
   TypeDeduction/            type deduction tutorial
   VocabularyTypes/          vocabulary types tutorial
   ClassDesign/              class design tutorial
-  tools/                    lesson test script and its specs
+  tools/                    lesson test script and its specs, Xcode project generator
 ```

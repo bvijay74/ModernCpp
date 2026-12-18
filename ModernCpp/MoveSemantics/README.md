@@ -86,7 +86,10 @@ boilerplate.
   the C++11 lessons build as C++14 there. Their exercises are still written
   the C++11 way.
 - **CMake / VS Code:** the presets in `CMakePresets.json` pick the compiler
-  and standard, e.g. `windows-clang-cpp20`, or `clang-cpp11` in WSL or Linux.
-  In VS Code, use the CMake side panel's Build and Launch buttons.
+  and standard, e.g. `windows-clang-cpp20`, or `clang-cpp11` on macOS, WSL or
+  Linux. In VS Code, use the CMake side panel's Build and Launch buttons.
+- **Xcode (macOS):** open `ModernCpp.xcworkspace` (next to `ModernCpp.slnx`),
+  pick this project's scheme and press Cmd+R. Debug builds as C++23, Release as
+  C++20; change it in Build Settings > C++ Language Dialect.
 - **C++23 lesson** needs a recent compiler: Clang 18+ or GCC 14+ with
   `-std=c++2b`; in Visual Studio, the "Preview - Latest Working Draft" standard.

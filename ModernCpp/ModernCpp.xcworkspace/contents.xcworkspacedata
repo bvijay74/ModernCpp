@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workspace
+   version = "1.0">
+   <FileRef
+      location = "group:ConstExpr/ConstExpr.xcodeproj">
+   </FileRef>
+   <FileRef
+      location = "group:MoveSemantics/MoveSemantics.xcodeproj">
+   </FileRef>
+   <FileRef
+      location = "group:SmartPointers/SmartPointers.xcodeproj">
+   </FileRef>
+   <FileRef
+      location = "group:Lambdas/Lambdas.xcodeproj">
+   </FileRef>
+   <FileRef
+      location = "group:Containers/Containers.xcodeproj">
+   </FileRef>
+   <FileRef
+      location = "group:TypeDeduction/TypeDeduction.xcodeproj">
+   </FileRef>
+   <FileRef
+      location = "group:VocabularyTypes/VocabularyTypes.xcodeproj">
+   </FileRef>
+   <FileRef
+      location = "group:ClassDesign/ClassDesign.xcodeproj">
+   </FileRef>
+</Workspace>

@@ -1,0 +1,224 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5E94037E86EAC60F8D0F3830 /* TypeDeduction.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 431DA2CA65BF1E1BE79DB704 /* TypeDeduction.cpp */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		12F69C2F3815430303D34AEB /* Lesson06_AbbreviatedTemplates.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson06_AbbreviatedTemplates.md; sourceTree = "<group>"; };
+		431DA2CA65BF1E1BE79DB704 /* TypeDeduction.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TypeDeduction.cpp; sourceTree = "<group>"; };
+		4701A6D83B508D7CCEA873CF /* Lesson04_StructuredBindings.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson04_StructuredBindings.md; sourceTree = "<group>"; };
+		54ECA3562D3A6D7D828B6DAE /* L03_Cpp14_ReturnTypeDeduction.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L03_Cpp14_ReturnTypeDeduction.h; sourceTree = "<group>"; };
+		63D02659452787872BE54419 /* Lesson07_Capstone.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson07_Capstone.md; sourceTree = "<group>"; };
+		6EFC6052AA8631C8BCE1DCB4 /* L05_Cpp17_CTAD.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L05_Cpp17_CTAD.h; sourceTree = "<group>"; };
+		7D854E2264900E38D509DD24 /* L07_Capstone.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L07_Capstone.h; sourceTree = "<group>"; };
+		82E89CD8927C0E292EDEF1F2 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		844929625C34169F3159F39F /* L02_Cpp11_Decltype.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L02_Cpp11_Decltype.h; sourceTree = "<group>"; };
+		8D677171CAFC79DB1E4BE968 /* Lesson01_Auto.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson01_Auto.md; sourceTree = "<group>"; };
+		94BC6D2A16CD146CCF5181CA /* CurrentLesson.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CurrentLesson.h; sourceTree = "<group>"; };
+		997A7179529E15AEFD3BC6E7 /* Lesson02_Decltype.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson02_Decltype.md; sourceTree = "<group>"; };
+		A42E40DE0D8C60DB12DFDC8E /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		AA069AE370B68BF76838F87D /* L06_Cpp20_AbbreviatedTemplates.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L06_Cpp20_AbbreviatedTemplates.h; sourceTree = "<group>"; };
+		AA715F301D0F281062C8E550 /* Lesson05_CTAD.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson05_CTAD.md; sourceTree = "<group>"; };
+		AA72F1BC66FF9E0E88FB8DCA /* CMakePresets.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = CMakePresets.json; sourceTree = "<group>"; };
+		D54F2006CB81D387AA5433F3 /* L04_Cpp17_StructuredBindings.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L04_Cpp17_StructuredBindings.h; sourceTree = "<group>"; };
+		DAB3CB6C8EB5E81808A29CC3 /* L01_Cpp11_Auto.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L01_Cpp11_Auto.h; sourceTree = "<group>"; };
+		DBC21A1032E55EE811C19ED1 /* Lesson03_ReturnTypeDeduction.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson03_ReturnTypeDeduction.md; sourceTree = "<group>"; };
+		FE12DB1E47FFA6796EE8ADDC /* Tutorial.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Tutorial.h; sourceTree = "<group>"; };
+		5B281A62B224A822955DBD2C /* TypeDeduction */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = TypeDeduction; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C9AB2D23D81DA037339040B2 = {
+			isa = PBXGroup;
+			children = (
+				431DA2CA65BF1E1BE79DB704 /* TypeDeduction.cpp */,
+				94BC6D2A16CD146CCF5181CA /* CurrentLesson.h */,
+				FE12DB1E47FFA6796EE8ADDC /* Tutorial.h */,
+				8FE922FCFE0988FF27FD8543 /* lessons */,
+				C1DD0C3E651CECC8A4ABB2D7 /* docs */,
+				82E89CD8927C0E292EDEF1F2 /* README.md */,
+				A42E40DE0D8C60DB12DFDC8E /* CMakeLists.txt */,
+				AA72F1BC66FF9E0E88FB8DCA /* CMakePresets.json */,
+				237E21F1F9DD0C04BF5E3128 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C1DD0C3E651CECC8A4ABB2D7 /* docs */ = {
+			isa = PBXGroup;
+			children = (
+				8D677171CAFC79DB1E4BE968 /* Lesson01_Auto.md */,
+				997A7179529E15AEFD3BC6E7 /* Lesson02_Decltype.md */,
+				DBC21A1032E55EE811C19ED1 /* Lesson03_ReturnTypeDeduction.md */,
+				4701A6D83B508D7CCEA873CF /* Lesson04_StructuredBindings.md */,
+				AA715F301D0F281062C8E550 /* Lesson05_CTAD.md */,
+				12F69C2F3815430303D34AEB /* Lesson06_AbbreviatedTemplates.md */,
+				63D02659452787872BE54419 /* Lesson07_Capstone.md */,
+			);
+			path = docs;
+			sourceTree = "<group>";
+		};
+		8FE922FCFE0988FF27FD8543 /* lessons */ = {
+			isa = PBXGroup;
+			children = (
+				DAB3CB6C8EB5E81808A29CC3 /* L01_Cpp11_Auto.h */,
+				844929625C34169F3159F39F /* L02_Cpp11_Decltype.h */,
+				54ECA3562D3A6D7D828B6DAE /* L03_Cpp14_ReturnTypeDeduction.h */,
+				D54F2006CB81D387AA5433F3 /* L04_Cpp17_StructuredBindings.h */,
+				6EFC6052AA8631C8BCE1DCB4 /* L05_Cpp17_CTAD.h */,
+				AA069AE370B68BF76838F87D /* L06_Cpp20_AbbreviatedTemplates.h */,
+				7D854E2264900E38D509DD24 /* L07_Capstone.h */,
+			);
+			path = lessons;
+			sourceTree = "<group>";
+		};
+		237E21F1F9DD0C04BF5E3128 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5B281A62B224A822955DBD2C /* TypeDeduction */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		669C90DD741D2C3C09363AFB /* TypeDeduction */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7057EB943D8A1CD563FE6A46 /* Build configuration list for PBXNativeTarget "TypeDeduction" */;
+			buildPhases = (
+				3BE9069267B44950E04E1944 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TypeDeduction;
+			productName = TypeDeduction;
+			productReference = 5B281A62B224A822955DBD2C /* TypeDeduction */;
+			productType = "com.apple.product-type.tool";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8D4EDDEFF16BD644A1D6EE62 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2620;
+			};
+			buildConfigurationList = 9D8BF61BAB0F559F5A3FF4C9 /* Build configuration list for PBXProject "TypeDeduction" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C9AB2D23D81DA037339040B2;
+			productRefGroup = 237E21F1F9DD0C04BF5E3128 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				669C90DD741D2C3C09363AFB /* TypeDeduction */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3BE9069267B44950E04E1944 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E94037E86EAC60F8D0F3830 /* TypeDeduction.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1EDBBCA98503F4D8B05453DA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++23";
+				CLANG_CXX_LIBRARY = "libc++";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				WARNING_CFLAGS = "-Wall";
+			};
+			name = Debug;
+		};
+		65D46DB925AF4AFC3438D55A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		823D98F443A7CA930AFA2644 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_CXX_LIBRARY = "libc++";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				WARNING_CFLAGS = "-Wall";
+			};
+			name = Release;
+		};
+		911618A735765BBB2AB3775C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7057EB943D8A1CD563FE6A46 /* Build configuration list for PBXNativeTarget "TypeDeduction" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				911618A735765BBB2AB3775C /* Debug */,
+				65D46DB925AF4AFC3438D55A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9D8BF61BAB0F559F5A3FF4C9 /* Build configuration list for PBXProject "TypeDeduction" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1EDBBCA98503F4D8B05453DA /* Debug */,
+				823D98F443A7CA930AFA2644 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8D4EDDEFF16BD644A1D6EE62 /* Project object */;
+}

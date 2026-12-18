@@ -81,8 +81,12 @@ create the object and its owner in one step.
   the C++11 lessons build as C++14 there. Their exercises are still written
   the C++11 way.
 - **CMake / VS Code:** the presets in `CMakePresets.json` pick the compiler
-  and standard, e.g. `windows-clang-cpp20`, or `clang-cpp11` in WSL or Linux.
-  In VS Code, use the CMake side panel's Build and Launch buttons.
+  and standard, e.g. `windows-clang-cpp20`, or `clang-cpp11` on macOS, WSL or
+  Linux. In VS Code, use the CMake side panel's Build and Launch buttons.
+- **Xcode (macOS):** open `ModernCpp.xcworkspace` (next to `ModernCpp.slnx`),
+  pick this project's scheme and press Cmd+R. Debug builds as C++23, Release as
+  C++20; change it in Build Settings > C++ Language Dialect.
 - **C++23 lesson 6** needs `std::out_ptr`: GCC 14+ (or Clang with GCC 14's
   library) or a recent Visual Studio with the "Preview - Latest Working Draft"
-  standard. libc++ 18 (macOS) doesn't have it yet.
+  standard, or the libc++ of Apple Clang 17 / Homebrew Clang 23 on macOS.
+  libc++ 18 doesn't have it yet.

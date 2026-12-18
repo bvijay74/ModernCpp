@@ -1,0 +1,224 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		3565FBF2F1ACCE917D7D90FF /* Lambdas.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C62A73671A4A1BF272EA8B0F /* Lambdas.cpp */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		019967D7D843FA229E6A2549 /* Lesson01_LambdaBasics.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson01_LambdaBasics.md; sourceTree = "<group>"; };
+		051BD0480E5265A221BF212A /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		0B5EBB2A78BC0B96E3204591 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		208E0B75D1592ACD2D52DD86 /* L01_Cpp11_LambdaBasics.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L01_Cpp11_LambdaBasics.h; sourceTree = "<group>"; };
+		4372A232D94EAF3102673001 /* Tutorial.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Tutorial.h; sourceTree = "<group>"; };
+		4B5532E715A4EE577CD93899 /* L04_Cpp17_CaptureThisOverloaded.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L04_Cpp17_CaptureThisOverloaded.h; sourceTree = "<group>"; };
+		4BDFC9F370D17CAFD9D4F706 /* Lesson02_LambdaObjects.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson02_LambdaObjects.md; sourceTree = "<group>"; };
+		5704A364CF727032F4F37A20 /* Lesson03_GenericLambdas.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson03_GenericLambdas.md; sourceTree = "<group>"; };
+		6A441827C89B27716F6A1C9C /* Lesson05_TemplateLambdas.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson05_TemplateLambdas.md; sourceTree = "<group>"; };
+		7E715EB935D2A6E25A7E2FCD /* CMakePresets.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = CMakePresets.json; sourceTree = "<group>"; };
+		AC0F38305A8E3F543C3C5DDF /* L05_Cpp20_TemplateLambdas.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L05_Cpp20_TemplateLambdas.h; sourceTree = "<group>"; };
+		B8ECFFE33CC84A29A186536F /* Lesson04_CaptureThisOverloaded.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson04_CaptureThisOverloaded.md; sourceTree = "<group>"; };
+		B956B33B2B2233E3190D780E /* L03_Cpp14_GenericLambdas.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L03_Cpp14_GenericLambdas.h; sourceTree = "<group>"; };
+		C62A73671A4A1BF272EA8B0F /* Lambdas.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Lambdas.cpp; sourceTree = "<group>"; };
+		CF5657CC0BCE5F1175FFF9B7 /* L06_Cpp23_RecursiveLambdas.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L06_Cpp23_RecursiveLambdas.h; sourceTree = "<group>"; };
+		D126A33F1868CF37BB497439 /* Lesson06_RecursiveLambdas.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson06_RecursiveLambdas.md; sourceTree = "<group>"; };
+		D2CC39577890608ED0773E16 /* L02_Cpp11_LambdaObjects.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L02_Cpp11_LambdaObjects.h; sourceTree = "<group>"; };
+		D6B42B938AA0A961007B0473 /* CurrentLesson.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CurrentLesson.h; sourceTree = "<group>"; };
+		E58CA775EAA12253049F3C9B /* Lesson07_Capstone.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson07_Capstone.md; sourceTree = "<group>"; };
+		F0E31DAD130741927827D9E9 /* L07_Capstone.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L07_Capstone.h; sourceTree = "<group>"; };
+		E5B343D8C113CED02D1E1E44 /* Lambdas */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = Lambdas; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		E4C67FD5F2D8B2F9BA2F030C = {
+			isa = PBXGroup;
+			children = (
+				C62A73671A4A1BF272EA8B0F /* Lambdas.cpp */,
+				D6B42B938AA0A961007B0473 /* CurrentLesson.h */,
+				4372A232D94EAF3102673001 /* Tutorial.h */,
+				76502575F38F593BDA1E9DB0 /* lessons */,
+				DE615306E87DFCF165AAC733 /* docs */,
+				0B5EBB2A78BC0B96E3204591 /* README.md */,
+				051BD0480E5265A221BF212A /* CMakeLists.txt */,
+				7E715EB935D2A6E25A7E2FCD /* CMakePresets.json */,
+				2C750B348250D041E965CB7D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DE615306E87DFCF165AAC733 /* docs */ = {
+			isa = PBXGroup;
+			children = (
+				019967D7D843FA229E6A2549 /* Lesson01_LambdaBasics.md */,
+				4BDFC9F370D17CAFD9D4F706 /* Lesson02_LambdaObjects.md */,
+				5704A364CF727032F4F37A20 /* Lesson03_GenericLambdas.md */,
+				B8ECFFE33CC84A29A186536F /* Lesson04_CaptureThisOverloaded.md */,
+				6A441827C89B27716F6A1C9C /* Lesson05_TemplateLambdas.md */,
+				D126A33F1868CF37BB497439 /* Lesson06_RecursiveLambdas.md */,
+				E58CA775EAA12253049F3C9B /* Lesson07_Capstone.md */,
+			);
+			path = docs;
+			sourceTree = "<group>";
+		};
+		76502575F38F593BDA1E9DB0 /* lessons */ = {
+			isa = PBXGroup;
+			children = (
+				208E0B75D1592ACD2D52DD86 /* L01_Cpp11_LambdaBasics.h */,
+				D2CC39577890608ED0773E16 /* L02_Cpp11_LambdaObjects.h */,
+				B956B33B2B2233E3190D780E /* L03_Cpp14_GenericLambdas.h */,
+				4B5532E715A4EE577CD93899 /* L04_Cpp17_CaptureThisOverloaded.h */,
+				AC0F38305A8E3F543C3C5DDF /* L05_Cpp20_TemplateLambdas.h */,
+				CF5657CC0BCE5F1175FFF9B7 /* L06_Cpp23_RecursiveLambdas.h */,
+				F0E31DAD130741927827D9E9 /* L07_Capstone.h */,
+			);
+			path = lessons;
+			sourceTree = "<group>";
+		};
+		2C750B348250D041E965CB7D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E5B343D8C113CED02D1E1E44 /* Lambdas */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2650A97EB08C8F8F3CFED486 /* Lambdas */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B9574FF038671495B05095F4 /* Build configuration list for PBXNativeTarget "Lambdas" */;
+			buildPhases = (
+				FF0F13F812AE6F7EB11114F3 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Lambdas;
+			productName = Lambdas;
+			productReference = E5B343D8C113CED02D1E1E44 /* Lambdas */;
+			productType = "com.apple.product-type.tool";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		816660A2EA9D94CFD316EE94 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2620;
+			};
+			buildConfigurationList = FE620BD9095F35327D824C73 /* Build configuration list for PBXProject "Lambdas" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = E4C67FD5F2D8B2F9BA2F030C;
+			productRefGroup = 2C750B348250D041E965CB7D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2650A97EB08C8F8F3CFED486 /* Lambdas */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		FF0F13F812AE6F7EB11114F3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3565FBF2F1ACCE917D7D90FF /* Lambdas.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		12DB2A5417351AADF9DEAB49 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		4C07CD654BC691AF667367BD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_CXX_LIBRARY = "libc++";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				WARNING_CFLAGS = "-Wall";
+			};
+			name = Release;
+		};
+		8A222378AF1DCEBA4749AFFB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++23";
+				CLANG_CXX_LIBRARY = "libc++";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				WARNING_CFLAGS = "-Wall";
+			};
+			name = Debug;
+		};
+		DE7F7A594EF0F9E8474159BB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B9574FF038671495B05095F4 /* Build configuration list for PBXNativeTarget "Lambdas" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DE7F7A594EF0F9E8474159BB /* Debug */,
+				12DB2A5417351AADF9DEAB49 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FE620BD9095F35327D824C73 /* Build configuration list for PBXProject "Lambdas" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8A222378AF1DCEBA4749AFFB /* Debug */,
+				4C07CD654BC691AF667367BD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 816660A2EA9D94CFD316EE94 /* Project object */;
+}

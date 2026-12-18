@@ -21,6 +21,13 @@ CMakeUserPresets.json
 # VS Code: personal settings
 .vscode/
 
+# Xcode: per-user state (the shared schemes in xcshareddata/ are committed)
+xcuserdata/
+DerivedData/
+
+# clangd index (VS Code)
+.cache/
+
 # Python (tools/check_lessons.py)
 __pycache__/
 *.pyc
