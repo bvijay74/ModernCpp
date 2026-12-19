@@ -1,0 +1,216 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		777375209F1F6B3C190E478E /* Concepts.cpp in Sources */ = {isa = PBXBuildFile; fileRef = EC55FF9F11658A381BD9F621 /* Concepts.cpp */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		09B8F0091907AAEA51C39FF0 /* L02_Cpp20_RequiresClauses.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L02_Cpp20_RequiresClauses.h; sourceTree = "<group>"; };
+		1B3DDCCBBA39EF487FC3287A /* CMakePresets.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = CMakePresets.json; sourceTree = "<group>"; };
+		1E2DD92F553B22433A9F973F /* L01_Cpp11_Sfinae.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L01_Cpp11_Sfinae.h; sourceTree = "<group>"; };
+		2E20CD0E91B26952F4DD7F81 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		342251B6DBD4BD04481C2A5A /* Lesson04_Subsumption.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson04_Subsumption.md; sourceTree = "<group>"; };
+		536207C45F9F4E7B2141E95C /* Lesson03_RequiresExpressions.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson03_RequiresExpressions.md; sourceTree = "<group>"; };
+		540DCD80ACA67BA90D0C25CD /* L03_Cpp20_RequiresExpressions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L03_Cpp20_RequiresExpressions.h; sourceTree = "<group>"; };
+		5467D04720A7CA4BDDC3F91C /* Tutorial.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Tutorial.h; sourceTree = "<group>"; };
+		5B135A1617885915DFF62F2A /* Lesson01_Sfinae.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson01_Sfinae.md; sourceTree = "<group>"; };
+		6903552BAEFE0995A394FF72 /* L04_Cpp20_Subsumption.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L04_Cpp20_Subsumption.h; sourceTree = "<group>"; };
+		6AF8E486817DBA70FC37E6D4 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		A2A0F4132826DB84FA5CD608 /* L05_Capstone.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = L05_Capstone.h; sourceTree = "<group>"; };
+		B1E7701D342FF02E31A93E94 /* Lesson02_RequiresClauses.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson02_RequiresClauses.md; sourceTree = "<group>"; };
+		BA068D7D15751E88EE760BC9 /* Lesson05_Capstone.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Lesson05_Capstone.md; sourceTree = "<group>"; };
+		EC55FF9F11658A381BD9F621 /* Concepts.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Concepts.cpp; sourceTree = "<group>"; };
+		EDBB4CDF327265603DE42D52 /* CurrentLesson.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CurrentLesson.h; sourceTree = "<group>"; };
+		B069D7F9DB9834BF71F27244 /* Concepts */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = Concepts; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		6012946D16E1DAC03D51C5D3 = {
+			isa = PBXGroup;
+			children = (
+				EC55FF9F11658A381BD9F621 /* Concepts.cpp */,
+				EDBB4CDF327265603DE42D52 /* CurrentLesson.h */,
+				5467D04720A7CA4BDDC3F91C /* Tutorial.h */,
+				D7345E7D327D15542E9549D5 /* lessons */,
+				AE240513C362E70F95F83824 /* docs */,
+				6AF8E486817DBA70FC37E6D4 /* README.md */,
+				2E20CD0E91B26952F4DD7F81 /* CMakeLists.txt */,
+				1B3DDCCBBA39EF487FC3287A /* CMakePresets.json */,
+				9B12E7D892C0CF33580E12FF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AE240513C362E70F95F83824 /* docs */ = {
+			isa = PBXGroup;
+			children = (
+				5B135A1617885915DFF62F2A /* Lesson01_Sfinae.md */,
+				B1E7701D342FF02E31A93E94 /* Lesson02_RequiresClauses.md */,
+				536207C45F9F4E7B2141E95C /* Lesson03_RequiresExpressions.md */,
+				342251B6DBD4BD04481C2A5A /* Lesson04_Subsumption.md */,
+				BA068D7D15751E88EE760BC9 /* Lesson05_Capstone.md */,
+			);
+			path = docs;
+			sourceTree = "<group>";
+		};
+		D7345E7D327D15542E9549D5 /* lessons */ = {
+			isa = PBXGroup;
+			children = (
+				1E2DD92F553B22433A9F973F /* L01_Cpp11_Sfinae.h */,
+				09B8F0091907AAEA51C39FF0 /* L02_Cpp20_RequiresClauses.h */,
+				540DCD80ACA67BA90D0C25CD /* L03_Cpp20_RequiresExpressions.h */,
+				6903552BAEFE0995A394FF72 /* L04_Cpp20_Subsumption.h */,
+				A2A0F4132826DB84FA5CD608 /* L05_Capstone.h */,
+			);
+			path = lessons;
+			sourceTree = "<group>";
+		};
+		9B12E7D892C0CF33580E12FF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B069D7F9DB9834BF71F27244 /* Concepts */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3EE700BE76F84ACFAADAC120 /* Concepts */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FE61BB22034DDF0DE2D9BEA6 /* Build configuration list for PBXNativeTarget "Concepts" */;
+			buildPhases = (
+				603A076B3E7825B4794831C4 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Concepts;
+			productName = Concepts;
+			productReference = B069D7F9DB9834BF71F27244 /* Concepts */;
+			productType = "com.apple.product-type.tool";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1B64EAA890F0E6FAC40E1B13 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2620;
+			};
+			buildConfigurationList = 432D1D8B3D3871E1656175E1 /* Build configuration list for PBXProject "Concepts" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 6012946D16E1DAC03D51C5D3;
+			productRefGroup = 9B12E7D892C0CF33580E12FF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3EE700BE76F84ACFAADAC120 /* Concepts */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		603A076B3E7825B4794831C4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				777375209F1F6B3C190E478E /* Concepts.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		574611247A6DEDCC79DEAB88 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		62336D9A2F78AE99B76BA2AE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_CXX_LIBRARY = "libc++";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				WARNING_CFLAGS = "-Wall";
+			};
+			name = Release;
+		};
+		AE924DE8EADAE3FC3289572B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++23";
+				CLANG_CXX_LIBRARY = "libc++";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				WARNING_CFLAGS = "-Wall";
+			};
+			name = Debug;
+		};
+		B91914ADE8C22AFC1F2BE0E5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		432D1D8B3D3871E1656175E1 /* Build configuration list for PBXProject "Concepts" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AE924DE8EADAE3FC3289572B /* Debug */,
+				62336D9A2F78AE99B76BA2AE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FE61BB22034DDF0DE2D9BEA6 /* Build configuration list for PBXNativeTarget "Concepts" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				574611247A6DEDCC79DEAB88 /* Debug */,
+				B91914ADE8C22AFC1F2BE0E5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1B64EAA890F0E6FAC40E1B13 /* Project object */;
+}

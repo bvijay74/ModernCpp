@@ -30,7 +30,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # the Modern
 
 # Same order as ModernCpp.slnx.
 PROJECT_ORDER = ["ConstExpr", "MoveSemantics", "SmartPointers", "Lambdas",
-                 "Containers", "TypeDeduction", "VocabularyTypes", "ClassDesign"]
+                 "Containers", "TypeDeduction", "VocabularyTypes", "ClassDesign",
+                 "Concepts"]
 
 DEPLOYMENT_TARGET = "13.0"
 LAST_UPGRADE = "2620"   # Xcode 26.2: stops the "update to recommended settings" prompt
