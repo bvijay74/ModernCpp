@@ -25,4 +25,7 @@
    <FileRef
       location = "group:ClassDesign/ClassDesign.xcodeproj">
    </FileRef>
+   <FileRef
+      location = "group:Concepts/Concepts.xcodeproj">
+   </FileRef>
 </Workspace>

@@ -18,6 +18,7 @@ colour when you got it right.
 | [TypeDeduction](ModernCpp/TypeDeduction/README.md) | `auto`, `decltype`, `decltype(auto)`, structured bindings, CTAD, constrained `auto` | 6 + capstone (league points, highest note, generic average) | C++11 – C++20 |
 | [VocabularyTypes](ModernCpp/VocabularyTypes/README.md) | `std::optional`, `std::variant`, `std::string_view`, `std::any`, `std::span`, `std::expected` | 5 + capstone (checkout with discounts, game events, chord notes) | C++17 – C++23 |
 | [ClassDesign](ModernCpp/ClassDesign/README.md) | `= default`/`= delete`, `override`/`final`, constructors, `enum class`, `<=>`, designated initialisers | 6 + capstone (points per sport, sorting notes, one currency) | C++11 – C++20 |
+| [Concepts](ModernCpp/Concepts/README.md) | SFINAE and `enable_if`, concepts, requires clauses and expressions, subsumption | 4 + capstone (a generic shape library) | C++11 – C++20 |
 
 Each project's README lists its lessons, links each lesson's concept-and-solutions
 document in `docs/`, and summarises how the feature evolved from standard to
@@ -223,5 +224,6 @@ ModernCpp/
   TypeDeduction/            type deduction tutorial
   VocabularyTypes/          vocabulary types tutorial
   ClassDesign/              class design tutorial
+  Concepts/                 concepts tutorial
   tools/                    lesson test script and its specs, Xcode project generator
 ```
